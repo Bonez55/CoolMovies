@@ -1,9 +1,21 @@
 <script setup lang="ts">
+import { reactive } from 'vue'
 import PageTitle from '../components/PageTitle.vue'
 import DataTable from '../components/DataTable.vue'
+import RatingPicker from '../components/RatingPicker.vue'
+import CommentPicker from '../components/CommentPicker.vue'
 import { movies } from '../data/movies'
 
-const rows = movies.slice(0, 4)
+// demo: one row per comment state shown in the mock (sample / preset / preset / empty)
+const comments = ['Pavyzdinio komentaro tekstas...', 'Puikus filmas!', 'Verta pažiūrėti.', '']
+const rows = reactive(
+  movies.slice(0, 4).map((m, i) => ({
+    id: m.id,
+    title: m.title,
+    rating: (m.rating ?? null) as number | null,
+    comment: comments[i] ?? '',
+  })),
+)
 </script>
 
 <template>
@@ -24,11 +36,11 @@ const rows = movies.slice(0, 4)
       </tr>
     </thead>
     <tbody>
-      <tr v-for="movie in rows" :key="movie.id">
-        <td class="title">{{ movie.title }}</td>
-        <td><RouterLink :to="`/filmai/${movie.id}`" class="link">{{ movie.rating ?? '—' }} / 10</RouterLink></td>
-        <td><RouterLink :to="`/filmai/${movie.id}`" class="link">Pavyzdinio komentaro tekstas...</RouterLink></td>
-        <td><RouterLink :to="`/filmai/${movie.id}`" class="btn">Peržiūrėti</RouterLink></td>
+      <tr v-for="r in rows" :key="r.id">
+        <td class="title">{{ r.title }}</td>
+        <td><RatingPicker v-model="r.rating" /></td>
+        <td><CommentPicker v-model="r.comment" /></td>
+        <td><RouterLink :to="`/filmai/${r.id}`" class="btn">Peržiūrėti</RouterLink></td>
       </tr>
     </tbody>
   </DataTable>
@@ -39,6 +51,5 @@ const rows = movies.slice(0, 4)
 h2 { font-size: 22px; }
 .section-head .btn { min-width: 200px; }
 .title { font-size: 18px; }
-.link { color: var(--blue); text-decoration: underline; }
 td .btn { background: var(--bg); }
 </style>

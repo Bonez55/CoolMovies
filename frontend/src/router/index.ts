@@ -20,6 +20,9 @@ import RolesView from '../views/admin/RolesView.vue'
 import DescriptionEditView from '../views/admin/DescriptionEditView.vue'
 import ActorsView from '../views/admin/ActorsView.vue'
 import CommentModerationView from '../views/admin/CommentModerationView.vue'
+import CommentApprovalView from '../views/admin/CommentApprovalView.vue'
+import CommentHidingView from '../views/admin/CommentHidingView.vue'
+import ReportsView from '../views/admin/ReportsView.vue'
 import { findMovie } from '../data/movies'
 
 const placeholder = (path: string, name: string, title: string) => ({
@@ -66,8 +69,11 @@ export default createRouter({
     { path: '/administravimas/vaidmenys', name: 'admin-roles', component: RolesView },
     { path: '/administravimas/aprasymai', name: 'admin-descriptions', component: DescriptionEditView },
     { path: '/administravimas/aktoriai', name: 'admin-actors', component: ActorsView },
+    { path: '/administravimas/ataskaitos', name: 'admin-reports', component: ReportsView },
 
     // Moderavimas
     { path: '/moderavimas', name: 'moderation', component: CommentModerationView },
+    { path: '/moderavimas/tvirtinimas', name: 'moderation-approval', component: CommentApprovalView },
+    { path: '/moderavimas/slepimas', name: 'moderation-hiding', component: CommentHidingView },
   ],
 })
