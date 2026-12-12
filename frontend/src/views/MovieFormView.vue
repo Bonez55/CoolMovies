@@ -28,39 +28,30 @@ function submit() {
   <SideLayout :heading="movie.title" :slogan="['Pasidalinkite', 'savo nuomone.']">
     <form @submit.prevent="submit">
       <template v-if="mode === 'rate'">
-        <label>Jūsų įvertinimas
-          <select v-model="rating" required>
+        <label class="mb-5 block text-sm font-semibold">Jūsų įvertinimas
+          <select class="input mt-1.5 font-normal" v-model="rating" required>
             <option value="" disabled>Pasirinkite įvertinimą nuo 1 iki 10</option>
             <option v-for="n in 10" :key="n" :value="String(n)">{{ n }}</option>
           </select>
         </label>
-        <p class="hint">1 – nepatiko · 10 – puikus filmas</p>
+        <p class="mt-3 text-sm text-muted">1 – nepatiko · 10 – puikus filmas</p>
       </template>
       <template v-else>
-        <label v-if="mode === 'recommend'">Gavėjo el. paštas
-          <input v-model="email" type="email" required placeholder="vardas@pavyzdys.lt" />
+        <label class="mb-5 block text-sm font-semibold" v-if="mode === 'recommend'">Gavėjo el. paštas
+          <input class="input mt-1.5 font-normal" v-model="email" type="email" required placeholder="vardas@pavyzdys.lt" />
         </label>
-        <label>{{ mode === 'comment' ? 'Jūsų komentaras' : 'Žinutė' }}
-          <textarea v-model="text" required :rows="mode === 'comment' ? 8 : 7"
+        <label class="mb-5 block text-sm font-semibold">{{ mode === 'comment' ? 'Jūsų komentaras' : 'Žinutė' }}
+          <textarea class="input mt-1.5 font-normal !h-auto py-3" v-model="text" required :rows="mode === 'comment' ? 8 : 7"
             :placeholder="mode === 'comment' ? 'Pasidalinkite mintimis apie filmą...' : 'Parašykite rekomendaciją...'" />
         </label>
       </template>
-      <div class="actions">
+      <div class="mt-8 flex flex-wrap gap-3">
         <button class="btn btn-primary">{{ current.submit }}</button>
         <RouterLink :to="`/filmai/${id}`" class="btn">Atšaukti</RouterLink>
       </div>
-      <p v-if="message" class="hint" role="status">{{ message }}</p>
+      <p v-if="message" class="mt-3 text-sm text-muted" role="status">{{ message }}</p>
     </form>
     <template #note>Demonstracinė forma.<br />Įvesties laukai pateikti kaip maketas.</template>
   </SideLayout>
 </template>
 
-<style scoped>
-label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 36px; }
-input, select, textarea { display: block; width: 100%; margin-top: 10px; padding: 12px 15px; background: #fff; border: 1px solid var(--border); font: 15px/1.5 inherit; font-family: inherit; color: var(--text); }
-textarea { resize: vertical; }
-.hint { color: var(--muted); font-size: 14px; }
-.actions { display: flex; flex-wrap: wrap; gap: 16px; margin: 56px 0 0; }
-.actions button { min-width: 279px; }
-.actions a { min-width: 167px; }
-</style>

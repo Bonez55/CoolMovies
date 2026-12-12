@@ -18,36 +18,22 @@ function resolve(id: number, approved: boolean) {
 <template>
   <AdminTitle title="Komentarų moderavimo langas" />
 
-  <div class="section-head">
-    <h2>Peržiūros laukiantys komentarai</h2>
+  <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3 text-muted [&_h2]:text-ink">
+    <h2 class="text-xl font-bold">Peržiūros laukiantys komentarai</h2>
     <span>Demonstraciniai įrašai</span>
   </div>
 
-  <article v-for="c in comments" :key="c.id">
+  <article class="card mb-4 flex flex-wrap items-center justify-between gap-4 p-5" v-for="c in comments" :key="c.id">
     <div>
-      <h3>{{ c.author }} · {{ c.movie }}</h3>
-      <p>{{ c.text }}</p>
+      <h3 class="font-bold">{{ c.author }} · {{ c.movie }}</h3>
+      <p class="mt-2 text-muted">{{ c.text }}</p>
     </div>
-    <div class="actions">
+    <div class="flex gap-3">
       <button type="button" class="btn btn-primary" @click="resolve(c.id, true)">Patvirtinti</button>
       <button type="button" class="btn" @click="resolve(c.id, false)">Pašalinti</button>
     </div>
   </article>
 
-  <p v-if="!comments.length" class="empty">Peržiūros laukiančių komentarų nėra.</p>
+  <p v-if="!comments.length" class="card p-8 text-center text-muted">Peržiūros laukiančių komentarų nėra.</p>
 </template>
 
-<style scoped>
-.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 32px; }
-h2 { font-size: 22px; }
-.section-head span, .empty { color: var(--muted); font-size: 13px; }
-article {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-  background: #fff; border: 1px solid var(--border); padding: 22px 23px 28px; margin-bottom: 20px;
-}
-h3 { font-size: 16px; font-weight: 400; }
-article p { color: var(--muted); margin-top: 24px; }
-.actions { display: flex; gap: 16px; }
-.actions .btn-primary { min-width: 161px; }
-.actions .btn:not(.btn-primary) { min-width: 171px; background: var(--bg); }
-</style>

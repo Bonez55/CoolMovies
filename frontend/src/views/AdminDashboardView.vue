@@ -12,23 +12,13 @@ const areas = [
 <template>
   <AdminTitle title="Administravimo langas" />
 
-  <h2>Pasirinkite valdymo sritį</h2>
-  <div class="grid">
-    <article v-for="a in areas" :key="a.no">
-      <span class="no">{{ a.no }}</span>
-      <h3>{{ a.title }}</h3>
-      <p>{{ a.text }}</p>
-      <RouterLink :to="a.to" class="btn btn-primary">Atidaryti</RouterLink>
+  <h2 class="mb-6 text-xl font-bold">Pasirinkite valdymo sritį</h2>
+  <div class="grid gap-5 md:grid-cols-2">
+    <article class="card flex flex-col p-6 hover:border-ink" v-for="a in areas" :key="a.no">
+      <h3 class="text-xl font-bold">{{ a.title }}</h3>
+      <p class="mb-6 mt-2 text-muted">{{ a.text }}</p>
+      <RouterLink :to="a.to" class="btn btn-primary mt-auto self-end sm:min-w-40">Atidaryti</RouterLink>
     </article>
   </div>
 </template>
 
-<style scoped>
-h2 { font-size: 22px; margin-bottom: 40px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px; }
-article { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border); padding: 22px 23px 22px; min-height: 205px; }
-.no { color: var(--blue); font-size: 13px; }
-h3 { font-size: 24px; font-weight: 400; margin-top: 10px; }
-p { color: var(--muted); margin-top: 8px; }
-.btn { align-self: flex-end; margin-top: auto; min-width: 187px; }
-</style>

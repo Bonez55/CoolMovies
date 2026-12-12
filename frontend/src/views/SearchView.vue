@@ -17,15 +17,10 @@ const search = () => router.push({ query: { q: query.value.trim() || undefined }
 
 <template>
   <PageTitle title="Paieškos langas" />
-  <form role="search" @submit.prevent="search">
-    <input v-model="query" type="search" aria-label="Paieška" placeholder="Įveskite filmo pavadinimą, aktorių arba raktažodį" />
-    <button class="btn btn-primary">Ieškoti</button>
+  <form class="flex flex-wrap gap-3" role="search" @submit.prevent="search">
+    <input class="input !w-auto flex-1 basis-72" v-model="query" type="search" aria-label="Paieška" placeholder="Įveskite filmo pavadinimą, aktorių arba raktažodį" />
+    <button class="btn btn-primary sm:min-w-40">Ieškoti</button>
   </form>
   <MovieGrid heading="Paieškos rezultatai" :items="results" />
 </template>
 
-<style scoped>
-form { display: flex; flex-wrap: wrap; gap: 24px; }
-input { flex: 1 1 280px; height: 48px; padding: 0 17px; background: #fff; border: 1px solid var(--border); font: inherit; }
-button { min-width: 232px; }
-</style>

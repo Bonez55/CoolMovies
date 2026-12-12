@@ -9,8 +9,8 @@ const items = computed(() => movies.filter((m) => favorites.has(m.id)))
 
 <template>
   <PageTitle title="Mėgstamų filmų langas" />
-  <div class="toolbar">
-    <h2>Jūsų išsaugoti filmai</h2>
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <h2 class="text-xl font-bold">Jūsų išsaugoti filmai</h2>
     <RouterLink to="/paieska" class="btn btn-primary">Ieškoti daugiau filmų</RouterLink>
   </div>
   <MovieGrid v-slot="{ movie }" heading="Mėgstamų filmų sąrašas" :items="items">
@@ -19,8 +19,3 @@ const items = computed(() => movies.filter((m) => favorites.has(m.id)))
   </MovieGrid>
 </template>
 
-<style scoped>
-.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
-h2 { font-size: 20px; }
-.btn-primary { min-width: 240px; }
-</style>

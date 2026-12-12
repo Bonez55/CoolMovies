@@ -17,27 +17,19 @@ const shown = computed(() => movies.filter((m) => !genre.value || !m.genre || m.
 
 <template>
   <PageTitle :title="genre ? 'Žanro filtro langas' : 'Filmų sąrašo langas'" />
-  <div class="toolbar">
+  <div class="flex flex-wrap items-center gap-4">
     <template v-if="genre">
-      <label class="genre">Pasirinktas žanras:
-        <select v-model="genre"><option v-for="g in genres" :key="g">{{ g }}</option></select>
+      <label class="flex items-center gap-2 font-semibold">Pasirinktas žanras:
+        <select v-model="genre" class="input !w-auto font-normal"><option v-for="g in genres" :key="g">{{ g }}</option></select>
       </label>
-      <span class="hint">Rodomi pasirinkto žanro filmai</span>
-      <RouterLink to="/filmai" class="btn end">Visi filmai</RouterLink>
+      <span class="text-muted">Rodomi pasirinkto žanro filmai</span>
+      <RouterLink to="/filmai" class="btn sm:ml-auto">Visi filmai</RouterLink>
     </template>
     <template v-else>
       <button class="btn" @click="genre = genres[0]">Filtruoti pagal žanrą</button>
-      <RouterLink to="/filmai/palyginti" class="btn btn-primary end">Palyginti filmus</RouterLink>
+      <RouterLink to="/filmai/palyginti" class="btn btn-primary sm:ml-auto">Palyginti filmus</RouterLink>
     </template>
   </div>
   <MovieGrid heading="Filmų pasirinkimas" :items="shown" />
 </template>
 
-<style scoped>
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 32px; }
-.toolbar .btn { min-width: 240px; }
-.end { margin-left: auto; }
-.genre { display: flex; align-items: center; gap: 6px; min-width: min(415px, 100%); height: 48px; padding: 0 17px; background: #fff; border: 1px solid var(--border); }
-select { flex: 1; border: 0; background: transparent; font: inherit; color: inherit; }
-.hint { color: var(--muted); }
-</style>

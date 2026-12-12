@@ -10,51 +10,32 @@ const quickLinks = [
 </script>
 
 <template>
-  <p class="eyebrow">Filmų erdvė</p>
+  <p class="eyebrow mt-10">Filmų erdvė</p>
   <h1 class="page-title">Pagrindinis langas</h1>
 
-  <div class="top">
-    <section class="hero">
-      <p class="label">Filmo vieta</p>
-      <h2>Filmo pavadinimas</h2>
-      <p class="meta">Žanras · Metai · Trukmė</p>
-      <RouterLink to="/filmai" class="btn btn-primary">Peržiūrėti filmus</RouterLink>
+  <div class="grid gap-8 lg:grid-cols-[2fr_1fr]">
+    <section class="rounded-md bg-ink p-6 text-white sm:p-10">
+      <p class="text-sm text-white/70">Filmo vieta</p>
+      <h2 class="mt-10 text-4xl font-bold">Filmo pavadinimas</h2>
+      <p class="mt-2 text-white/70">Žanras · Metai · Trukmė</p>
+      <RouterLink to="/filmai" class="btn btn-primary mt-8 hover:!bg-white hover:!text-ink">Peržiūrėti filmus</RouterLink>
     </section>
 
     <section>
-      <h2 class="space-title">Jūsų kino erdvė</h2>
-      <p class="intro">Atraskite filmus, dalinkitės vertinimais ir išsaugokite mėgstamiausius.</p>
-      <div class="account">
+      <h2 class="text-2xl font-bold">Jūsų kino erdvė</h2>
+      <p class="mb-6 mt-3 text-muted">Atraskite filmus, dalinkitės vertinimais ir išsaugokite mėgstamiausius.</p>
+      <div class="grid gap-3 sm:grid-cols-2">
         <RouterLink to="/profilis" class="btn">Redaguoti profilį</RouterLink>
         <RouterLink to="/rekomendacijos" class="btn">Rekomendacijos</RouterLink>
-        <RouterLink to="/mano-vertinimai" class="btn wide">Mano komentarai ir vertinimai</RouterLink>
+        <RouterLink to="/mano-vertinimai" class="btn sm:col-span-2">Mano komentarai ir vertinimai</RouterLink>
       </div>
     </section>
   </div>
 
-  <h2 class="quick-title">Greitoji prieiga</h2>
-  <nav class="quick" aria-label="Greitoji prieiga">
+  <h2 class="mb-4 mt-12 text-xl font-bold">Greitoji prieiga</h2>
+  <nav class="grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))] gap-3" aria-label="Greitoji prieiga">
     <RouterLink v-for="link in quickLinks" :key="link.to" :to="link.to" class="btn">{{ link.label }}</RouterLink>
   </nav>
-  <p class="tagline">Atrinkite pagal žanrą. Palyginkite. Raskite kitą filmą vakarui.</p>
+  <p class="mt-8 text-muted">Atrinkite pagal žanrą. Palyginkite. Raskite kitą filmą vakarui.</p>
 </template>
 
-<style scoped>
-.top { display: grid; grid-template-columns: minmax(0, 791px) minmax(0, 1fr); gap: 48px; }
-.hero { background: var(--panel); border: 1px solid var(--border); padding: 25px 27px 31px; }
-.hero .label { color: var(--muted); font-size: 11px; text-transform: uppercase; }
-.hero h2 { font-size: 36px; margin: 54px 0 12px; }
-.meta { color: var(--muted); }
-.hero .btn { margin-top: 41px; min-width: 190px; }
-.space-title { font-size: 26px; }
-.intro { max-width: 300px; margin: 18px 0 37px; color: var(--muted); font-size: 16px; }
-.account { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.wide { grid-column: 1 / -1; }
-.quick-title { font-size: 22px; margin: 48px 0 22px; }
-.quick { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
-.tagline { margin-top: 45px; color: var(--muted); font-size: 16px; }
-
-@media (max-width: 1000px) {
-  .top { grid-template-columns: 1fr; }
-}
-</style>

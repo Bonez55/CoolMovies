@@ -9,21 +9,21 @@ const movie = computed(() => findMovie(props.id)!)
 
 <template>
   <PageTitle title="Filmo informacijos langas" />
-  <div class="info">
-    <div class="poster">Filmo plakatas</div>
+  <div class="grid gap-8 md:grid-cols-[17rem_1fr]">
+    <div class="poster aspect-[2/3] self-start">Filmo plakatas</div>
     <div>
-      <div class="top">
+      <div class="flex flex-wrap justify-between gap-4">
         <div>
-          <h2 class="name">{{ movie.title }}</h2>
-          <p class="muted">{{ meta(movie) }}</p>
+          <h2 class="text-4xl font-bold">{{ movie.title }}</h2>
+          <p class="text-muted">{{ meta(movie) }}</p>
         </div>
-        <p class="score"><b>{{ movie.rating ?? '—' }} / 10</b><span class="muted">Bendras įvertinimas</span></p>
+        <p class="card px-5 py-3 text-center"><b class="block text-3xl"><span aria-hidden="true" class="text-star">★ </span>{{ movie.rating ?? '—' }} / 10</b><span class="text-muted">Bendras įvertinimas</span></p>
       </div>
-      <h3>Filmo aprašymas</h3>
-      <p class="muted">Čia pateikiamas trumpas filmo aprašymas, siužeto santrauka ir pagrindinė informacija.</p>
-      <p class="line">Režisierius: vardas ir pavardė</p>
+      <h3 class="mb-2 mt-6 text-xl font-bold">Filmo aprašymas</h3>
+      <p class="text-muted">Čia pateikiamas trumpas filmo aprašymas, siužeto santrauka ir pagrindinė informacija.</p>
+      <p class="mb-1 mt-6">Režisierius: vardas ir pavardė</p>
       <p>Aktoriai: aktorius 1, aktorius 2, aktorius 3</p>
-      <div class="actions">
+      <div class="mt-8 grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] gap-3">
         <RouterLink :to="`/filmai/${id}/vertinti`" class="btn btn-primary">Įvertinti filmą</RouterLink>
         <RouterLink :to="`/filmai/${id}/komentuoti`" class="btn">Komentuoti</RouterLink>
         <button class="btn" :disabled="favorites.has(movie.id)" @click="favorites.add(movie.id)">
@@ -33,30 +33,10 @@ const movie = computed(() => findMovie(props.id)!)
       </div>
     </div>
   </div>
-  <h2 class="reviews">Komentarai ir vertinimai</h2>
-  <article>
-    <div class="top"><span>Vartotojo vardas</span><span class="blue">— / 10</span></div>
-    <p class="muted">Čia bus rodomas vartotojo komentaras apie filmą.</p>
+  <h2 class="mb-4 mt-12 text-2xl font-bold">Komentarai ir vertinimai</h2>
+  <article class="card p-5">
+    <div class="flex justify-between gap-4 font-semibold"><span>Vartotojo vardas</span><span class="text-accent">— / 10</span></div>
+    <p class="mt-3 text-muted">Čia bus rodomas vartotojo komentaras apie filmą.</p>
   </article>
 </template>
 
-<style scoped>
-.info { display: grid; grid-template-columns: 279px 1fr; gap: 48px; }
-.poster { display: grid; place-items: center; min-height: 363px; background: var(--panel); border: 1px solid var(--border); color: var(--muted); font-size: 11px; text-transform: uppercase; }
-.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
-.name { font-size: 36px; }
-.muted { color: var(--muted); }
-.score { text-align: center; margin-right: 80px; }
-.score b { display: block; font-size: 36px; font-weight: 400; }
-h3 { font-size: 20px; font-weight: 400; margin: 28px 0 8px; }
-.line { margin: 28px 0 10px; }
-.actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 36px; }
-.reviews { font-size: 26px; margin: 56px 0 16px; }
-article { background: #fff; border: 1px solid var(--border); padding: 17px 23px 36px; }
-article p { margin-top: 14px; }
-.blue { color: var(--blue); margin-right: 50px; }
-@media (max-width: 800px) {
-  .info { grid-template-columns: 1fr; }
-  .score, .blue { margin-right: 0; }
-}
-</style>

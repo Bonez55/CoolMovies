@@ -36,33 +36,33 @@ const save = () => console.log('Paslėpti (demo):', rows.value.filter((r) => r.h
 <template>
   <AdminTitle title="Netinkamų komentarų slėpimo langas" />
 
-  <div class="section-head">
-    <h2>Pažymėti komentarai</h2>
+  <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3 text-muted [&_h2]:text-ink">
+    <h2 class="text-xl font-bold">Pažymėti komentarai</h2>
     <span>Demonstraciniai įrašai</span>
   </div>
 
-  <div class="filters">
-    <input v-model="query" type="search" placeholder="Ieškoti pagal vartotoją ar filmą" aria-label="Paieška" />
+  <div class="mb-5 grid gap-4 md:grid-cols-[2fr_1fr_1fr]">
+    <input class="input" v-model="query" type="search" placeholder="Ieškoti pagal vartotoją ar filmą" aria-label="Paieška" />
     <SelectBox v-model="reason" :options="reasons" placeholder="Priežastis: visos" />
     <SelectBox v-model="status" :options="statuses" placeholder="Būsena: visos" />
   </div>
 
   <DataTable strong>
     <thead>
-      <tr><th>Komentaras</th><th>Priežastis</th><th>Būsena</th><th class="center">Veiksmas</th></tr>
+      <tr><th>Komentaras</th><th>Priežastis</th><th>Būsena</th><th class="!text-center">Veiksmas</th></tr>
     </thead>
     <tbody>
       <tr v-for="r in filtered" :key="r.id">
         <td>{{ r.label }}</td>
-        <td class="muted">{{ r.reason }}</td>
-        <td class="muted">{{ r.hidden ? 'Paslėptas' : 'Matomas' }}</td>
-        <td class="center">
-          <button type="button" class="btn toggle" :class="r.hidden ? 'show' : 'btn-primary'" @click="toggle(r)">
+        <td class="text-muted">{{ r.reason }}</td>
+        <td class="text-muted">{{ r.hidden ? 'Paslėptas' : 'Matomas' }}</td>
+        <td class="text-center">
+          <button type="button" class="btn min-w-28" :class="{ 'btn-primary': !r.hidden }" @click="toggle(r)">
             {{ r.hidden ? 'Rodyti' : 'Slėpti' }}
           </button>
         </td>
       </tr>
-      <tr v-if="!filtered.length"><td colspan="4" class="muted">Komentarų pagal pasirinktus kriterijus nerasta.</td></tr>
+      <tr v-if="!filtered.length"><td colspan="4" class="text-muted">Komentarų pagal pasirinktus kriterijus nerasta.</td></tr>
     </tbody>
   </DataTable>
 
@@ -70,27 +70,6 @@ const save = () => console.log('Paslėpti (demo):', rows.value.filter((r) => r.h
     <button type="button" class="btn btn-primary" @click="save">Išsaugoti pakeitimus</button>
     <button type="button" class="btn" @click="reset">Atšaukti</button>
   </div>
-  <p class="note">Paslėpti komentarai nebus rodomi filmo puslapyje.</p>
+  <p class="mt-4 text-sm text-muted">Paslėpti komentarai nebus rodomi filmo puslapyje.</p>
 </template>
 
-<style scoped>
-.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 32px; }
-h2 { font-size: 22px; }
-.section-head span, .note, .muted { color: var(--muted); font-size: 13px; }
-.muted { font-size: inherit; }
-
-.filters { display: grid; grid-template-columns: 1.55fr 0.63fr 0.65fr; gap: 20px; margin-bottom: 28px; }
-input { height: 48px; padding: 0 16px; border: 1px solid var(--border); background: #fff; color: var(--text); font: inherit; min-width: 0; }
-input::placeholder { color: var(--muted); }
-
-th.center, td.center { text-align: center; width: 270px; }
-.toggle { min-width: 137px; }
-.show { background: var(--bg); }
-
-.form-actions { margin-top: 30px; }
-.form-actions .btn-primary { min-width: 187px; }
-.form-actions .btn:last-child { min-width: 119px; }
-.note { margin-top: 24px; }
-
-@media (max-width: 900px) { .filters { grid-template-columns: 1fr; } }
-</style>

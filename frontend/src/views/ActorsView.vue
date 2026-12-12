@@ -23,13 +23,13 @@ function save() {
 <template>
   <AdminTitle title="Aktorių tvarkymo langas" />
 
-  <h2>Aktoriaus duomenys</h2>
-  <form class="add" @submit.prevent="save">
-    <input v-model="form.name" type="text" placeholder="Vardas ir pavardė" aria-label="Vardas ir pavardė" />
-    <input v-model="form.bio" type="text" placeholder="Trumpa biografija" aria-label="Trumpa biografija" />
+  <h2 class="mb-6 text-xl font-bold">Aktoriaus duomenys</h2>
+  <form class="mb-6 grid gap-4 md:grid-cols-[1fr_1fr_auto]" @submit.prevent="save">
+    <input class="input" v-model="form.name" type="text" placeholder="Vardas ir pavardė" aria-label="Vardas ir pavardė" />
+    <input class="input" v-model="form.bio" type="text" placeholder="Trumpa biografija" aria-label="Trumpa biografija" />
     <button type="submit" class="btn btn-primary">Išsaugoti aktorių</button>
   </form>
-  <p v-if="error" class="form-message" role="alert">{{ error }}</p>
+  <p v-if="error" class="mb-4 font-semibold text-red-700" role="alert">{{ error }}</p>
 
   <DataTable>
     <thead>
@@ -38,19 +38,10 @@ function save() {
     <tbody>
       <tr v-for="a in actors" :key="a.id">
         <td>{{ a.name }}</td>
-        <td class="muted">{{ a.bio }}</td>
-        <td class="muted">Filmų sąrašo vieta</td>
+        <td class="text-muted">{{ a.bio }}</td>
+        <td class="text-muted">Filmų sąrašo vieta</td>
       </tr>
     </tbody>
   </DataTable>
 </template>
 
-<style scoped>
-h2 { font-size: 22px; }
-.add { display: grid; grid-template-columns: 1fr 1.05fr 263px; gap: 24px; margin: 24px 0 40px; }
-input { height: 48px; padding: 0 16px; border: 1px solid var(--border); background: #fff; color: var(--text); font: inherit; min-width: 0; }
-input::placeholder { color: var(--muted); }
-.form-message { margin: -24px 0 24px; }
-.muted { color: var(--muted); }
-@media (max-width: 900px) { .add { grid-template-columns: 1fr; gap: 16px; } }
-</style>

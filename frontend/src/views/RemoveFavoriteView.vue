@@ -15,9 +15,9 @@ function remove() {
 <template>
   <PageTitle title="Patvirtinimo langas" />
   <SideLayout heading="Pašalinti iš mėgstamų?" :slogan="['Jūsų sąrašas.', 'Jūsų pasirinkimas.']">
-    <p>Ar tikrai norite pašalinti šį filmą iš mėgstamų filmų sąrašo?</p>
-    <p class="small">Šį filmą vėliau galėsite pridėti iš naujo.</p>
-    <div class="actions">
+    <p class="text-muted">Ar tikrai norite pašalinti šį filmą iš mėgstamų filmų sąrašo?</p>
+    <p class="mt-6 text-sm text-muted">Šį filmą vėliau galėsite pridėti iš naujo.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
       <button class="btn btn-primary" @click="remove">Taip, pašalinti</button>
       <RouterLink to="/megstami" class="btn">Atšaukti</RouterLink>
     </div>
@@ -25,10 +25,3 @@ function remove() {
   </SideLayout>
 </template>
 
-<style scoped>
-p { color: var(--muted); }
-.small { margin-top: 40px; font-size: 14px; }
-.actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 56px; }
-.btn-primary { min-width: 279px; }
-.actions a { min-width: 167px; }
-</style>

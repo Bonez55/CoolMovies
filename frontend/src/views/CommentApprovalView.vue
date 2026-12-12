@@ -47,37 +47,37 @@ function save() {
 <template>
   <AdminTitle title="Komentarų tvirtinimo langas" />
 
-  <div class="section-head">
-    <h2>Laukiantys patvirtinimo</h2>
+  <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3 text-muted [&_h2]:text-ink">
+    <h2 class="text-xl font-bold">Laukiantys patvirtinimo</h2>
     <span>{{ count }}</span>
   </div>
 
-  <div class="bar">
-    <label class="check all">
-      <input type="checkbox" :checked="allChosen" :indeterminate.prop="someChosen" @change="toggleAll" />
+  <div class="card mb-4 flex flex-wrap items-center gap-4 bg-panel p-4">
+    <label class="flex cursor-pointer items-center gap-3 font-semibold">
+      <input type="checkbox" class="size-4 accent-accent" :checked="allChosen" :indeterminate.prop="someChosen" @change="toggleAll" />
       Pasirinkti visus
     </label>
-    <span class="muted">Pasirinkta: {{ chosen.length }}</span>
-    <div class="actions">
-      <button type="button" class="btn btn-primary bulk" :disabled="!chosen.length" @click="decide(chosen, 'approved')">Patvirtinti pasirinktus</button>
-      <button type="button" class="btn reject" :disabled="!chosen.length" @click="decide(chosen, 'removed')">Atmesti</button>
+    <span class="text-muted">Pasirinkta: {{ chosen.length }}</span>
+    <div class="flex flex-wrap gap-3 lg:ml-auto">
+      <button type="button" class="btn btn-primary" :disabled="!chosen.length" @click="decide(chosen, 'approved')">Patvirtinti pasirinktus</button>
+      <button type="button" class="btn" :disabled="!chosen.length" @click="decide(chosen, 'removed')">Atmesti</button>
     </div>
   </div>
 
-  <article v-for="c in visible" :key="c.id">
-    <input v-model="selected" type="checkbox" :value="c.id" :aria-label="`Pasirinkti: ${c.movie}`" />
+  <article class="card mb-4 grid grid-cols-[auto_1fr] items-center gap-4 p-5 lg:grid-cols-[auto_1fr_auto_auto]" v-for="c in visible" :key="c.id">
+    <input v-model="selected" type="checkbox" class="size-4 accent-accent" :value="c.id" :aria-label="`Pasirinkti: ${c.movie}`" />
     <div>
-      <h3>{{ c.author }} · {{ c.movie }}</h3>
-      <p>{{ c.text }}</p>
+      <h3 class="font-bold">{{ c.author }} · {{ c.movie }}</h3>
+      <p class="mt-2 text-muted">{{ c.text }}</p>
     </div>
-    <span class="age">{{ c.age }}</span>
-    <div class="actions">
+    <span class="col-span-full text-sm text-muted lg:col-span-1">{{ c.age }}</span>
+    <div class="col-span-full flex flex-wrap gap-3 lg:col-span-1">
       <button type="button" class="btn btn-primary" @click="decide([c.id], 'approved')">Patvirtinti</button>
-      <button type="button" class="btn remove" @click="decide([c.id], 'removed')">Pašalinti</button>
+      <button type="button" class="btn" @click="decide([c.id], 'removed')">Pašalinti</button>
     </div>
   </article>
 
-  <p v-if="!visible.length" class="empty">Laukiančių komentarų nėra.</p>
+  <p v-if="!visible.length" class="card p-8 text-center text-muted">Laukiančių komentarų nėra.</p>
 
   <div class="form-actions">
     <button type="button" class="btn btn-primary" @click="save">Išsaugoti pakeitimus</button>
@@ -85,34 +85,3 @@ function save() {
   </div>
 </template>
 
-<style scoped>
-.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 36px; }
-h2 { font-size: 22px; }
-.section-head span, .empty, .muted, .age { color: var(--muted); font-size: 13px; }
-
-.bar, article { display: grid; align-items: center; gap: 24px; background: #fff; border: 1px solid var(--border); }
-.bar { grid-template-columns: auto 1fr auto; padding: 19px 24px; margin-bottom: 20px; }
-article { grid-template-columns: 18px 1fr 190px auto; padding: 22px 24px 26px; margin-bottom: 20px; }
-.check { display: inline-flex; align-items: center; gap: 16px; cursor: pointer; }
-.check.all { min-width: 330px; }
-input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--blue); cursor: pointer; }
-h3 { font-size: 16px; font-weight: 400; }
-article p { color: var(--muted); margin-top: 22px; }
-
-.actions { display: flex; gap: 16px; }
-.bulk { min-width: 209px; }
-.reject { min-width: 124px; background: var(--bg); }
-article .btn-primary { min-width: 161px; }
-.remove { min-width: 171px; background: var(--bg); }
-.btn:disabled { opacity: .5; cursor: not-allowed; }
-
-.form-actions { margin-top: 40px; }
-.form-actions .btn-primary { min-width: 187px; }
-.form-actions .btn:last-child { min-width: 119px; }
-
-@media (max-width: 1100px) {
-  .bar, article { grid-template-columns: auto 1fr; }
-  .bar .actions, article .actions, .age { grid-column: 1 / -1; }
-  .check.all { min-width: 0; }
-}
-</style>

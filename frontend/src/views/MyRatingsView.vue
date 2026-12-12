@@ -21,8 +21,8 @@ const rows = reactive(
 <template>
   <PageTitle title="Mano komentarų ir vertinimų langas" />
 
-  <div class="section-head">
-    <h2>Jūsų veikla vienoje vietoje</h2>
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <h2 class="text-xl font-bold">Jūsų veikla vienoje vietoje</h2>
     <RouterLink to="/filmai" class="btn btn-primary">Rasti filmą</RouterLink>
   </div>
 
@@ -37,7 +37,7 @@ const rows = reactive(
     </thead>
     <tbody>
       <tr v-for="r in rows" :key="r.id">
-        <td class="title">{{ r.title }}</td>
+        <td class="font-semibold">{{ r.title }}</td>
         <td><RatingPicker v-model="r.rating" /></td>
         <td><CommentPicker v-model="r.comment" /></td>
         <td><RouterLink :to="`/filmai/${r.id}`" class="btn">Peržiūrėti</RouterLink></td>
@@ -46,10 +46,3 @@ const rows = reactive(
   </DataTable>
 </template>
 
-<style scoped>
-.section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 36px; }
-h2 { font-size: 22px; }
-.section-head .btn { min-width: 200px; }
-.title { font-size: 18px; }
-td .btn { background: var(--bg); }
-</style>

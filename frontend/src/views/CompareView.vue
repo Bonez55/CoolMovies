@@ -15,18 +15,18 @@ const rows: [string, (m: Movie) => string][] = [
 
 <template>
   <PageTitle title="Filmų palyginimo langas" />
-  <div class="toolbar">
-    <h2>Palyginkite pasirinktus filmus</h2>
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <h2 class="text-xl font-bold">Palyginkite pasirinktus filmus</h2>
     <RouterLink to="/filmai" class="btn">Grįžti į filmų sąrašą</RouterLink>
   </div>
-  <div class="scroll">
-    <table>
+  <div class="card overflow-x-auto">
+    <table class="w-full min-w-[35rem] border-collapse text-left [&_td]:border-t [&_td]:border-line [&_td]:p-5 [&_th]:p-5 [&_thead]:bg-ink [&_thead]:text-white">
       <thead>
         <tr><th>Savybė</th><th v-for="m in selected" :key="m.id">{{ m.title }}</th></tr>
       </thead>
       <tbody>
         <tr v-for="[label, value] in rows" :key="label">
-          <th scope="row">{{ label }}</th>
+          <th scope="row" class="w-1/3 border-t border-line font-semibold text-muted">{{ label }}</th>
           <td v-for="m in selected" :key="m.id">{{ value(m) }}</td>
         </tr>
       </tbody>
@@ -34,13 +34,3 @@ const rows: [string, (m: Movie) => string][] = [
   </div>
 </template>
 
-<style scoped>
-.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-bottom: 36px; }
-h2 { font-size: 22px; }
-.btn { min-width: 247px; }
-.scroll { overflow-x: auto; }
-table { width: 100%; min-width: 560px; border-collapse: collapse; background: #fff; border: 1px solid var(--border); }
-th, td { text-align: left; font-weight: 400; padding: 23px; border-bottom: 2px solid var(--border); }
-thead th { background: var(--panel); font-size: 16px; padding-block: 22px; }
-th:first-child { color: var(--muted); width: 33%; }
-</style>

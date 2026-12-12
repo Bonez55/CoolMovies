@@ -19,34 +19,25 @@ function add() {
 <template>
   <AdminTitle title="Žanrų valdymo langas" />
 
-  <form class="add" @submit.prevent="add">
-    <input v-model="name" type="text" placeholder="Įveskite žanro pavadinimą" aria-label="Žanro pavadinimas" />
+  <form class="mb-6 grid gap-4 sm:grid-cols-[1fr_auto]" @submit.prevent="add">
+    <input class="input" v-model="name" type="text" placeholder="Įveskite žanro pavadinimą" aria-label="Žanro pavadinimas" />
     <button type="submit" class="btn btn-primary">Pridėti žanrą</button>
   </form>
-  <p v-if="error" class="form-message" role="alert">{{ error }}</p>
+  <p v-if="error" class="mt-4 font-semibold text-red-700" role="alert">{{ error }}</p>
 
-  <DataTable class="table">
+  <DataTable>
     <thead>
       <tr><th>Žanro pavadinimas</th><th>Filmų skaičius</th><th>Būsena</th></tr>
     </thead>
     <tbody>
       <tr v-for="g in genres" :key="g">
         <td>{{ g }}</td>
-        <td class="muted">—</td>
-        <td class="muted">Pavyzdinis įrašas</td>
+        <td class="text-muted">—</td>
+        <td class="text-muted">Pavyzdinis įrašas</td>
       </tr>
     </tbody>
   </DataTable>
 
-  <button type="button" class="btn save">Išsaugoti pakeitimus</button>
+  <button type="button" class="btn btn-primary mt-6">Išsaugoti pakeitimus</button>
 </template>
 
-<style scoped>
-.add { display: grid; grid-template-columns: 1fr 336px; gap: 24px; margin-bottom: 40px; }
-input { height: 48px; padding: 0 16px; border: 1px solid var(--border); background: #fff; color: var(--text); font: inherit; min-width: 0; }
-input::placeholder { color: var(--muted); }
-.form-message { margin: -24px 0 24px; }
-.muted { color: var(--muted); }
-.save { margin-top: 32px; min-width: 267px; }
-@media (max-width: 700px) { .add { grid-template-columns: 1fr; } }
-</style>

@@ -35,33 +35,33 @@ function save() {
 <template>
   <AdminTitle title="Filmų aprašų tvarkymo langas" />
 
-  <h2>Filmų aprašymai</h2>
+  <h2 class="mb-6 text-xl font-bold">Filmų aprašymai</h2>
 
-  <div class="layout">
+  <div class="grid items-start gap-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
     <div class="side">
-      <input v-model="search" type="search" placeholder="Ieškoti filmo pagal pavadinimą" aria-label="Filmo paieška" />
-      <ul>
+      <input class="input" v-model="search" type="search" placeholder="Ieškoti filmo pagal pavadinimą" aria-label="Filmo paieška" />
+      <ul class="card mt-4 divide-y divide-line overflow-hidden">
         <li v-for="m in visible" :key="m.id">
-          <button type="button" :class="{ active: String(m.id) === selectedId }" @click="selectedId = String(m.id)">
-            <span class="name">{{ m.title }}</span>
-            <span class="state">Aprašymas: {{ status(m.id) }}</span>
+          <button type="button" class="block w-full cursor-pointer border-l-4 px-4 py-3 text-left" :class="String(m.id) === selectedId ? 'border-accent bg-accent/10' : 'border-transparent hover:bg-paper'" @click="selectedId = String(m.id)">
+            <span class="block font-semibold">{{ m.title }}</span>
+            <span class="block text-sm text-muted">Aprašymas: {{ status(m.id) }}</span>
           </button>
         </li>
       </ul>
     </div>
 
-    <form v-if="selected" class="card" @submit.prevent="save">
-      <div class="card-head">
-        <h3>Filmo aprašymas</h3>
+    <form v-if="selected" class="card p-6" @submit.prevent="save">
+      <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2 text-muted [&_h3]:text-ink">
+        <h3 class="text-xl font-bold">Filmo aprašymas</h3>
         <span>{{ selected.title }}</span>
       </div>
 
       <FormField label="Pavadinimas" :model-value="selected.title" readonly />
 
       <div class="field">
-        <label for="desc">Aprašymas</label>
-        <textarea id="desc" v-model="draft" :maxlength="MAX" placeholder="Čia redaguojamas filmo aprašymo tekstas..." />
-        <p class="counter">{{ draft.length }} / {{ MAX }}</p>
+        <label for="desc" class="label">Aprašymas</label>
+        <textarea class="input !h-52 py-3" id="desc" v-model="draft" :maxlength="MAX" placeholder="Čia redaguojamas filmo aprašymo tekstas..." />
+        <p class="mt-2 text-right text-sm text-muted">{{ draft.length }} / {{ MAX }}</p>
       </div>
 
       <div class="form-actions">
@@ -72,38 +72,3 @@ function save() {
   </div>
 </template>
 
-<style scoped>
-h2 { font-size: 22px; margin-bottom: 40px; }
-.layout { display: grid; grid-template-columns: minmax(0, 368px) minmax(0, 1fr); gap: 26px; align-items: start; }
-
-.side input { width: 100%; height: 48px; padding: 0 16px; border: 1px solid var(--border); background: #fff; color: var(--text); font: inherit; }
-.side input::placeholder { color: var(--muted); }
-ul { list-style: none; margin-top: 16px; background: #fff; border: 1px solid var(--border); }
-li + li { border-top: 2px solid var(--panel); }
-li button {
-  display: block; width: 100%; padding: 14px 31px 14px 31px; border: 1px solid transparent; background: transparent;
-  text-align: left; font: inherit; color: var(--text); cursor: pointer;
-}
-li button:hover { background: var(--bg); }
-li button.active { background: #eaf0fd; border-color: var(--blue); }
-.name { display: block; }
-.state { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
-
-.card { background: #fff; border: 1px solid var(--border); padding: 20px 24px 40px; }
-.card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 28px; }
-h3 { font-size: 22px; font-weight: 400; }
-.card-head span, .counter { color: var(--muted); font-size: 13px; }
-.field label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 8px; }
-textarea {
-  display: block; width: 100%; min-height: 211px; padding: 20px 17px; border: 1px solid var(--border);
-  background: var(--panel); color: var(--text); font: inherit; resize: vertical;
-}
-textarea::placeholder { color: var(--muted); }
-.counter { text-align: right; margin-top: 12px; }
-
-.form-actions { margin-top: 36px; }
-.form-actions .btn-primary { min-width: 187px; }
-.form-actions .btn:last-child { min-width: 118px; }
-
-@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
-</style>

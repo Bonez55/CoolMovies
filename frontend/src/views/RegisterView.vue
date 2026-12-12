@@ -2,7 +2,6 @@
 import { reactive, ref } from 'vue'
 import AuthLayout from '../components/AuthLayout.vue'
 import FormField from '../components/FormField.vue'
-import '../assets/forms.css'
 
 const form = reactive({ name: '', email: '', password: '', repeat: '' })
 const message = ref('')
@@ -28,7 +27,7 @@ function submit() {
         <button type="submit" class="btn btn-primary">Registruotis</button>
         <RouterLink to="/prisijungimas" class="btn">Jau turiu paskyrą</RouterLink>
       </div>
-      <p v-if="message" class="form-message" role="alert">{{ message }}</p>
+      <p v-if="message" class="mt-4 font-semibold text-red-700" role="alert">{{ message }}</p>
     </form>
   </AuthLayout>
 </template>
