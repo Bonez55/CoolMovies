@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #17242b;
+  --color-muted: #586970;
+  --color-line: #d5dedd;
+  --color-panel: #e8eeed;
+  --color-paper: #f5f7f7;
+  --color-accent: #0d6b5f;
+  --color-star: #e0a100;
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+@layer base {
+  body { @apply mx-auto max-w-7xl bg-paper px-4 text-ink antialiased sm:px-8; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-accent; }
+}
+
+@layer components {
+  .eyebrow { @apply text-sm font-semibold text-accent; }
+  .page-title { @apply mb-8 mt-1 text-4xl font-bold sm:text-5xl; }
+  .card { @apply rounded-md border border-line bg-white; }
+  .poster { @apply grid place-items-center rounded-md bg-ink text-sm text-white/70; }
+  .label { @apply mb-1.5 block text-sm font-semibold; }
+  .input { @apply block h-11 w-full rounded-sm border border-line bg-white px-3 placeholder:text-muted focus:border-accent; }
+  .btn, .pick-btn { @apply inline-flex cursor-pointer items-center justify-center rounded-sm border border-line bg-white font-semibold hover:border-ink disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn { @apply min-h-11 px-5; }
+  .pick-btn { @apply min-h-10 px-2; }
+  .btn-primary, .pick-btn.primary { @apply border-accent bg-accent text-white hover:bg-ink; }
+  .pick-btn.active { @apply border-accent bg-accent/10 text-accent; }
+  .pick-btn.danger { @apply text-red-700; }
+  .form-actions { @apply mt-6 flex flex-wrap gap-3; }
+}
