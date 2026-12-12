@@ -1,37 +1,14 @@
 <template>
-  <header>
-    <RouterLink to="/" class="logo">CoolMovies.xxx</RouterLink>
-    <nav aria-label="Pagrindinis meniu">
-      <RouterLink to="/filmai">Filmai</RouterLink>
-      <RouterLink to="/paieska">Paieška</RouterLink>
-      <RouterLink to="/megstami">Mėgstami filmai</RouterLink>
+  <header class="grid items-center gap-4 border-b border-line py-4 sm:grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr]">
+    <RouterLink to="/" class="font-display text-2xl font-bold tracking-tight">CoolMovies<span class="text-accent">.xxx</span></RouterLink>
+    <nav aria-label="Pagrindinis meniu" class="flex flex-wrap gap-1 sm:order-last sm:col-span-2 lg:order-none lg:col-span-1">
+      <RouterLink v-for="[to, text] in [['/filmai', 'Filmai'], ['/paieska', 'Paieška'], ['/megstami', 'Mėgstami filmai']]" :key="to" :to="to"
+        class="rounded-sm px-3 py-2 font-medium text-muted hover:bg-panel hover:text-ink" active-class="bg-panel !text-accent">{{ text }}</RouterLink>
     </nav>
-    <div class="actions">
-      <RouterLink to="/prisijungimas" class="btn login">Prisijungti</RouterLink>
-      <RouterLink to="/registracija" class="btn btn-primary register">Registruotis</RouterLink>
+    <div class="flex gap-3 sm:justify-end">
+      <RouterLink to="/prisijungimas" class="btn">Prisijungti</RouterLink>
+      <RouterLink to="/registracija" class="btn btn-primary">Registruotis</RouterLink>
     </div>
   </header>
 </template>
 
-<style scoped>
-header {
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px;
-  padding: 25px 0; border-bottom: 1px solid var(--border);
-}
-.logo { font-size: 28px; font-weight: 600; letter-spacing: -.01em; }
-nav { display: flex; gap: 57px; }
-nav a:hover, nav a.router-link-active { color: var(--blue); }
-.actions { display: flex; justify-content: flex-end; gap: 16px; }
-.actions .btn { min-height: 46px; font-weight: 500; }
-.login { min-width: 126px; }
-.register { min-width: 161px; }
-
-@media (max-width: 1100px) {
-  header { grid-template-columns: 1fr auto; }
-  nav { grid-row: 2; grid-column: 1 / -1; flex-wrap: wrap; gap: 8px 28px; }
-}
-@media (max-width: 560px) {
-  header { grid-template-columns: 1fr; }
-  .actions { justify-content: flex-start; }
-}
-</style>

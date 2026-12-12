@@ -54,38 +54,15 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <button ref="trigger" type="button" class="trigger" aria-haspopup="dialog" :aria-expanded="open" @click="open ? close() : show()">
+  <button ref="trigger" type="button" class="cursor-pointer text-left font-medium text-accent underline underline-offset-4 hover:text-ink" aria-haspopup="dialog" :aria-expanded="open" @click="open ? close() : show()">
     <slot />
   </button>
 
   <Teleport to="body">
-    <div v-if="open" ref="pop" class="popover" role="dialog" :aria-label="caption" :style="pos">
-      <p class="caption">{{ caption }}</p>
+    <div v-if="open" ref="pop" class="fixed z-[100] max-w-[calc(100vw-2rem)] rounded-md border border-line bg-white p-3 shadow-md" role="dialog" :aria-label="caption" :style="pos">
+      <p class="mb-2 text-sm text-muted">{{ caption }}</p>
       <slot name="popover" :close="close" />
     </div>
   </Teleport>
 </template>
 
-<style scoped>
-.trigger {
-  padding: 0; border: 0; background: none; color: var(--blue); font: inherit;
-  text-decoration: underline; text-align: left; cursor: pointer;
-}
-.popover {
-  position: fixed; z-index: 100; max-width: calc(100vw - 32px);
-  padding: 10px 12px 12px; background: #fff; border: 1px solid var(--border);
-  box-shadow: 0 8px 24px rgba(23, 33, 43, .12);
-}
-.caption { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
-
-/* shared look for the buttons rendered inside the popover */
-:slotted(.pick-btn) {
-  height: 40px; padding: 0 8px; border: 1px solid var(--border); background: var(--bg);
-  color: var(--text); font: inherit; cursor: pointer;
-}
-:slotted(.pick-btn:hover) { border-color: var(--blue); }
-:slotted(.pick-btn.active) { border-color: var(--blue); background: #eaf0fd; }
-:slotted(.pick-btn.danger) { color: #b42318; }
-:slotted(.pick-btn:disabled) { opacity: .5; cursor: not-allowed; }
-:slotted(.pick-btn.primary) { background: var(--blue); border-color: var(--blue); color: #fff; }
-</style>

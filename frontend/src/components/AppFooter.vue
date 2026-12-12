@@ -1,16 +1,8 @@
 <template>
-  <footer>
-    <strong>CoolMovies.xxx</strong>
+  <footer class="mt-16 flex flex-wrap items-baseline gap-x-8 gap-y-2 border-t border-line py-6 text-sm text-muted">
+    <strong class="font-display text-base text-ink">CoolMovies.xxx</strong>
     <span>Filmų vertinimo erdvė</span>
-    <small>Demonstracinis turinys</small>
+    <small class="sm:ml-auto">Demonstracinis turinys</small>
   </footer>
 </template>
 
-<style scoped>
-footer {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 85px;
-  padding: 24px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 12px;
-}
-strong { color: var(--text); font-size: 16px; font-weight: 600; }
-small { margin-left: auto; margin-right: 16px; font-size: 11px; }
-</style>

@@ -3,17 +3,9 @@ defineProps<{ plain?: boolean; strong?: boolean }>()
 </script>
 
 <template>
-  <div class="table-wrap" :class="{ plain, strong }">
-    <table><slot /></table>
+  <div class="card overflow-x-auto">
+    <table class="w-full border-collapse text-left [&_td]:border-t [&_td]:border-line [&_td]:px-5 [&_td]:py-4 [&_th]:px-5 [&_th]:py-3 [&_th]:text-sm [&_th]:font-semibold [&_tbody_tr:hover]:bg-paper"
+      :class="[plain ? '' : '[&_th]:bg-panel', strong ? '[&_th]:text-ink' : '[&_th]:text-muted']"><slot /></table>
   </div>
 </template>
 
-<style scoped>
-.table-wrap { background: #fff; border: 1px solid var(--border); overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; text-align: left; }
-.table-wrap :deep(th) { padding: 22px 23px; font-weight: 400; color: var(--muted); background: var(--panel); }
-.table-wrap :deep(td) { padding: 23px 23px; border-top: 1px solid var(--border); }
-.plain :deep(th) { background: transparent; font-size: 13px; }
-.plain :deep(td) { padding: 21px 23px; }
-.strong :deep(th) { color: var(--text); }
-</style>

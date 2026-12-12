@@ -12,18 +12,18 @@ const count = computed(() => {
 </script>
 
 <template>
-  <div class="head">
-    <h2>{{ heading }}</h2>
-    <span>{{ count }} · Pavyzdiniai duomenys</span>
+  <div class="mb-5 mt-10 flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
+    <h2 class="text-xl font-bold">{{ heading }}</h2>
+    <span class="text-sm text-muted">{{ count }} (pavyzdiniai duomenys)</span>
   </div>
-  <div class="grid">
-    <article v-for="movie in items" :key="movie.id">
-      <div class="poster">Filmo plakatas</div>
-      <div class="body">
-        <h3>{{ movie.title }}</h3>
-        <p class="meta">{{ meta(movie) }}</p>
-        <p>Įvertinimas: {{ movie.rating ?? '—' }} / 10</p>
-        <div class="actions">
+  <div class="grid grid-cols-[repeat(auto-fill,minmax(min(16rem,100%),1fr))] gap-6">
+    <article v-for="movie in items" :key="movie.id" class="card flex flex-col overflow-hidden hover:border-ink">
+      <div class="poster aspect-[4/3] !rounded-none">Filmo plakatas</div>
+      <div class="flex flex-1 flex-col p-4">
+        <h3 class="text-xl font-bold">{{ movie.title }}</h3>
+        <p class="mt-1 text-sm text-muted">{{ meta(movie) }}</p>
+        <p class="mt-3"><span aria-hidden="true" class="text-star">★</span> Įvertinimas: <strong>{{ movie.rating ?? '—' }}</strong> / 10</p>
+        <div class="mt-auto flex gap-3 pt-5 *:flex-1">
           <slot :movie="movie">
             <RouterLink :to="`/filmai/${movie.id}`" class="btn btn-primary">Peržiūrėti</RouterLink>
           </slot>
@@ -31,23 +31,6 @@ const count = computed(() => {
       </div>
     </article>
   </div>
-  <p class="foot">Rodomi demonstraciniai filmų įrašai.</p>
+  <p class="mt-6 text-sm text-muted">Rodomi demonstraciniai filmų įrašai.</p>
 </template>
 
-<style scoped>
-.head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 45px 0 20px; }
-h2 { font-size: 16px; }
-.head span, .foot, .meta { color: var(--muted); font-size: 13px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 24px; }
-article { background: #fff; border: 1px solid var(--border); padding: 15px 15px 22px; }
-.poster {
-  display: grid; place-items: center; height: 170px; background: var(--panel); border: 1px solid var(--border);
-  color: var(--muted); font-size: 11px; text-transform: uppercase;
-}
-.body { padding: 20px 4px 0; }
-h3 { font-size: 24px; font-weight: 400; }
-.body p { margin-top: 6px; }
-.actions { display: flex; gap: 16px; margin-top: 28px; }
-.actions :deep(.btn), .actions :slotted(.btn) { flex: 1; }
-.foot { margin-top: 30px; }
-</style>
