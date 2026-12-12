@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import AdminTitle from '../../components/AdminTitle.vue'
-import DataTable from '../../components/DataTable.vue'
+import AdminTitle from '../components/AdminTitle.vue'
+import DataTable from '../components/DataTable.vue'
 
 const name = ref('')
 const error = ref('')

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AdminTitle from '../../components/AdminTitle.vue'
+import AdminTitle from '../components/AdminTitle.vue'
 
 const areas = [
   { no: '01', title: 'Pridėti filmą', text: 'Naujo filmo duomenų forma.', to: '/administravimas/filmai/naujas' },

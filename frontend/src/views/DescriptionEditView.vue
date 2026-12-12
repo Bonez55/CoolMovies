@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
-import AdminTitle from '../../components/AdminTitle.vue'
-import FormField from '../../components/FormField.vue'
-import { movies } from '../../data/movies'
+import AdminTitle from '../components/AdminTitle.vue'
+import FormField from '../components/FormField.vue'
+import { movies } from '../data/movies'
 
 const MAX = 500
 const list = movies.slice(0, 5)

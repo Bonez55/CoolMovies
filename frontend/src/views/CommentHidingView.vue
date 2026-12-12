@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import AdminTitle from '../../components/AdminTitle.vue'
-import DataTable from '../../components/DataTable.vue'
-import SelectBox from '../../components/SelectBox.vue'
+import AdminTitle from '../components/AdminTitle.vue'
+import DataTable from '../components/DataTable.vue'
+import SelectBox from '../components/SelectBox.vue'
 
 const reasons = ['Įžeidžianti kalba', 'Šlamštas', 'Spoileriai', 'Netinkamas turinys']
 const statuses = ['Matomas', 'Paslėptas']

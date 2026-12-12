@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import AdminTitle from '../../components/AdminTitle.vue'
-import MovieForm from '../../components/MovieForm.vue'
+import AdminTitle from '../components/AdminTitle.vue'
+import MovieForm from '../components/MovieForm.vue'
 
 const router = useRouter()
 function save(form: unknown) {

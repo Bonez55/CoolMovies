@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import AdminTitle from '../../components/AdminTitle.vue'
-import DataTable from '../../components/DataTable.vue'
-import SelectBox from '../../components/SelectBox.vue'
-import { movies } from '../../data/movies'
+import AdminTitle from '../components/AdminTitle.vue'
+import DataTable from '../components/DataTable.vue'
+import SelectBox from '../components/SelectBox.vue'
+import { movies } from '../data/movies'
 
 const types = ['Populiariausi filmai', 'Geriausiai įvertinti filmai', 'Daugiausia komentuoti filmai']
 const periods = ['Paskutinės 7 dienos', 'Paskutinės 30 dienų', 'Paskutinės 90 dienų']

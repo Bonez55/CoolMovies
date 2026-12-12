@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import AdminTitle from '../../components/AdminTitle.vue'
+import AdminTitle from '../components/AdminTitle.vue'
 
 const comments = ref([1, 2, 3].map((n) => ({
   id: n,

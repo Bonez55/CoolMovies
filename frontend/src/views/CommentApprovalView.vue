@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
-import AdminTitle from '../../components/AdminTitle.vue'
+import AdminTitle from '../components/AdminTitle.vue'
 
 type Decision = 'approved' | 'removed'
 

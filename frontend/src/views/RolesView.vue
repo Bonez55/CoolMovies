@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
-import AdminTitle from '../../components/AdminTitle.vue'
-import DataTable from '../../components/DataTable.vue'
+import AdminTitle from '../components/AdminTitle.vue'
+import DataTable from '../components/DataTable.vue'
 
 const roles = ['Vartotojas', 'Moderatorius', 'Administratorius']
 const users = reactive([1, 2, 3, 4].map((n) => ({
