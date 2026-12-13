@@ -3,9 +3,9 @@ package xxx.coolmovies.backend.controller;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import xxx.coolmovies.backend.dto.GenreRequestDTO;
+import xxx.coolmovies.backend.dto.MovieDTO;
 import xxx.coolmovies.backend.dto.MovieRequestDTO;
 import xxx.coolmovies.backend.entity.Genre;
-import xxx.coolmovies.backend.entity.Movie;
 import xxx.coolmovies.backend.service.AdminService;
 
 import java.util.List;
@@ -24,19 +24,19 @@ public class AdminController {
     // --- FILMŲ VALDYMAS ---
 
     @PostMapping("/movies")
-    public ResponseEntity<Movie> createMovie(@RequestBody MovieRequestDTO dto) {
+    public ResponseEntity<MovieDTO> createMovie(@RequestBody MovieRequestDTO dto) {
         return ResponseEntity.ok(adminService.addMovie(dto));
     }
 
     @PutMapping("/movies/{id}")
-    public ResponseEntity<Movie> editMovie(@PathVariable Long id, @RequestBody MovieRequestDTO dto) {
+    public ResponseEntity<MovieDTO> editMovie(@PathVariable Long id, @RequestBody MovieRequestDTO dto) {
         return ResponseEntity.ok(adminService.updateMovie(id, dto));
     }
 
     @DeleteMapping("/movies/{id}")
     public ResponseEntity<String> deleteMovie(@PathVariable Long id) {
         adminService.deleteMovie(id);
-        return ResponseEntity.ok("Filmas ir visi susiję duomenys sėkmingai ištrinti");
+        return ResponseEntity.ok("Filmas sėkmingai archyvuotas");
     }
 
     // --- ŽANRŲ VALDYMAS ---

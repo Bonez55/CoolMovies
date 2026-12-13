@@ -3,6 +3,7 @@ package xxx.coolmovies.backend.service;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import xxx.coolmovies.backend.dto.GenreRequestDTO;
+import xxx.coolmovies.backend.dto.MovieDTO;
 import xxx.coolmovies.backend.dto.MovieRequestDTO;
 import xxx.coolmovies.backend.entity.*;
 import xxx.coolmovies.backend.repository.*;
@@ -15,63 +16,55 @@ public class AdminService {
 
     private final MovieRepository movieRepository;
     private final GenreRepository genreRepository;
-    private final CommentRepository commentRepository;
-    private final RatingRepository ratingRepository;
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
-    private final FavoriteMovieRepository favoriteMovieRepository;
-    private final MovieActorRepository movieActorRepository;
-    private final RecommendationRepository recommendationRepository;
-    private final FriendRecommendationRepository friendRecommendationRepository;
 
     public AdminService(MovieRepository movieRepository, GenreRepository genreRepository,
-                        CommentRepository commentRepository, RatingRepository ratingRepository,
-                        UserRepository userRepository, RoleRepository roleRepository,
-                        FavoriteMovieRepository favoriteMovieRepository, MovieActorRepository movieActorRepository,
-                        RecommendationRepository recommendationRepository,
-                        FriendRecommendationRepository friendRecommendationRepository) {
+                        UserRepository userRepository, RoleRepository roleRepository) {
         this.movieRepository = movieRepository;
         this.genreRepository = genreRepository;
-        this.commentRepository = commentRepository;
-        this.ratingRepository = ratingRepository;
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
-        this.favoriteMovieRepository = favoriteMovieRepository;
-        this.movieActorRepository = movieActorRepository;
-        this.recommendationRepository = recommendationRepository;
-        this.friendRecommendationRepository = friendRecommendationRepository;
     }
 
     // --- FILMŲ VALDYMAS ---
 
-    public Movie addMovie(MovieRequestDTO dto) {
+    @Transactional
+    public MovieDTO addMovie(MovieRequestDTO dto) {
         Movie movie = new Movie();
-        movie.setTitle(dto.getTitle());
+        movie.setTitle(requiredTitle(dto.getTitle()));
         movie.setDescription(dto.getDescription());
-        movie.setReleaseYear(dto.getReleaseYear());
+        movie.setReleaseYear(requiredYear(dto.getReleaseYear()));
         movie.setPosterUrl(dto.getPosterUrl());
 
         if (dto.getGenreIds() != null) {
             List<Genre> genres = genreRepository.findAllById(dto.getGenreIds());
+            if (genres.size() != dto.getGenreIds().size()) {
+                throw new IllegalArgumentException("Vienas ar keli pasirinkti žanrai nerasti");
+            }
             movie.setGenres(new HashSet<>(genres));
         }
-        return movieRepository.save(movie);
+        return MovieService.toDTO(movieRepository.save(movie));
     }
 
-    public Movie updateMovie(Long movieId, MovieRequestDTO dto) {
+    @Transactional
+    public MovieDTO updateMovie(Long movieId, MovieRequestDTO dto) {
         Movie movie = movieRepository.findById(movieId)
                 .orElseThrow(() -> new RuntimeException("Filmas nerastas"));
 
-        movie.setTitle(dto.getTitle());
+        movie.setTitle(requiredTitle(dto.getTitle()));
         movie.setDescription(dto.getDescription());
-        movie.setReleaseYear(dto.getReleaseYear());
+        movie.setReleaseYear(requiredYear(dto.getReleaseYear()));
         movie.setPosterUrl(dto.getPosterUrl());
 
         if (dto.getGenreIds() != null) {
             List<Genre> genres = genreRepository.findAllById(dto.getGenreIds());
+            if (genres.size() != dto.getGenreIds().size()) {
+                throw new IllegalArgumentException("Vienas ar keli pasirinkti žanrai nerasti");
+            }
             movie.setGenres(new HashSet<>(genres));
         }
-        return movieRepository.save(movie);
+        return MovieService.toDTO(movieRepository.save(movie));
     }
 
     // PA: Ištrinti filmą (Atitinka 8 pav.)
@@ -80,18 +73,22 @@ public class AdminService {
         Movie movie = movieRepository.findById(movieId)
                 .orElseThrow(() -> new RuntimeException("Filmas nerastas"));
 
-        // 5. Pašalinti susijusius komentarus ir vertinimus
-        commentRepository.deleteByMovieId(movieId);
-        ratingRepository.deleteByMovieId(movieId);
+        movie.setArchived(true);
+        movieRepository.save(movie);
+    }
 
-        // 6. Pašalinti filmą iš mėgstamų sąrašų
-        favoriteMovieRepository.deleteByMovieId(movieId);
-        movieActorRepository.deleteByMovieId(movieId);
-        recommendationRepository.deleteByMovieId(movieId);
-        friendRecommendationRepository.deleteByMovieId(movieId);
+    private static String requiredTitle(String title) {
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("Įveskite filmo pavadinimą");
+        }
+        return title.trim();
+    }
 
-        // 7. Pašalinti filmo įrašą iš duomenų bazės
-        movieRepository.delete(movie);
+    private static Integer requiredYear(Integer year) {
+        if (year == null || year < 1888 || year > java.time.Year.now().getValue() + 5) {
+            throw new IllegalArgumentException("Įveskite tinkamus filmo išleidimo metus");
+        }
+        return year;
     }
 
     // --- ŽANRŲ VALDYMAS ---

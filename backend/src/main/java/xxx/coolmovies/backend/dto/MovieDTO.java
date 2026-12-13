@@ -13,5 +13,6 @@ public class MovieDTO {
     private String posterUrl;
     private Double averageRating;
     private List<String> genres;
+    private List<Long> genreIds;
     private List<String> actors;
 }

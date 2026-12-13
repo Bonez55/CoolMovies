@@ -6,6 +6,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import xxx.coolmovies.backend.entity.Role;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
@@ -40,6 +41,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/movies", "/api/movies/**", "/api/reviews/movies/*/comments").permitAll()
                         // Nuotraukos rodomos per <img>
                         .requestMatchers("/api/photos/**").permitAll()
+                        .requestMatchers("/api/admin/**").hasRole(Role.ADMIN)
+                        .requestMatchers("/api/moderator/**").hasAnyRole(Role.MODERATOR, Role.ADMIN)
                         // Visos kitos užklausos turi turėti galiojantį JWT
                         .anyRequest().authenticated()
                 )
