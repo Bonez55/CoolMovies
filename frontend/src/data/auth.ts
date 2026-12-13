@@ -49,13 +49,13 @@ async function post(path: string, body: object) {
 export async function authRequest(path: string, init: RequestInit = {}) {
   const response = await request(path, {
     ...init,
-    headers: { Authorization: `Bearer ${session.value?.token}` },
+    headers: { ...init.headers, Authorization: `Bearer ${session.value?.token}` },
   })
   if (response.status === 401 || response.status === 403) {
     logout()
     throw new Error('Sesija baigėsi. Prisijunkite iš naujo.')
   }
-  if (response.status === 400 || response.status === 409) throw new Error(await response.text())
+  if ([400, 409, 503].includes(response.status)) throw new Error(await response.text())
   if (!response.ok) throw new Error(unreachable)
   return response.json()
 }
