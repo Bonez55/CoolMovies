@@ -1,16 +1,24 @@
 package xxx.coolmovies.backend.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 @Entity
-@Table(name = "genres")
+@Table(name = "Zanras")
 public class Genre {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_Zanras")
     private Long id;
 
-    @Column(unique = true, nullable = false)
+    @Column(name = "pavadinimas", nullable = false)
     private String name;
+
+    @Column(name = "aprasymas")
+    private String description;
+
 }

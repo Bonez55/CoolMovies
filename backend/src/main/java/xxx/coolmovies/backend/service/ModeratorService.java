@@ -1,5 +1,6 @@
 package xxx.coolmovies.backend.service;
 
+import java.time.LocalDate;
 import org.springframework.stereotype.Service;
 import xxx.coolmovies.backend.dto.PopularityReportDTO;
 import xxx.coolmovies.backend.entity.*;
@@ -15,20 +16,24 @@ public class ModeratorService {
     private final MovieRepository movieRepository;
     private final ActorRepository actorRepository;
     private final RatingRepository ratingRepository;
+    private final MovieActorRepository movieActorRepository;
 
     public ModeratorService(CommentRepository commentRepository, MovieRepository movieRepository,
-                            ActorRepository actorRepository, RatingRepository ratingRepository) {
+                            ActorRepository actorRepository, RatingRepository ratingRepository,
+                            MovieActorRepository movieActorRepository) {
         this.commentRepository = commentRepository;
         this.movieRepository = movieRepository;
         this.actorRepository = actorRepository;
         this.ratingRepository = ratingRepository;
+        this.movieActorRepository = movieActorRepository;
     }
 
     // PA: Tvirtinti komentarą
     public void approveComment(Long commentId) {
         Comment comment = commentRepository.findById(commentId)
                 .orElseThrow(() -> new RuntimeException("Komentaras nerastas"));
-        comment.setStatus(CommentStatus.APPROVED);
+        comment.setStatus(CommentStatus.PATVIRTINTAS);
+        comment.setModeratedAt(LocalDate.now());
         commentRepository.save(comment);
     }
 
@@ -36,7 +41,8 @@ public class ModeratorService {
     public void hideComment(Long commentId) {
         Comment comment = commentRepository.findById(commentId)
                 .orElseThrow(() -> new RuntimeException("Komentaras nerastas"));
-        comment.setStatus(CommentStatus.HIDDEN);
+        comment.setStatus(CommentStatus.PASLEPTAS);
+        comment.setModeratedAt(LocalDate.now());
         commentRepository.save(comment);
     }
 
@@ -49,14 +55,20 @@ public class ModeratorService {
     }
 
     // PA: Tvarkyti aktorių sąrašą (Pridėti aktorių prie filmo)
-    public Movie addActorToMovie(Long movieId, Long actorId) {
+    public Movie addActorToMovie(Long movieId, Long actorId, String characterName) {
         Movie movie = movieRepository.findById(movieId)
                 .orElseThrow(() -> new RuntimeException("Filmas nerastas"));
         Actor actor = actorRepository.findById(actorId)
                 .orElseThrow(() -> new RuntimeException("Aktorius nerastas"));
 
-        movie.getActors().add(actor);
-        return movieRepository.save(movie);
+        if (!movieActorRepository.existsByMovieIdAndActorId(movieId, actorId)) {
+            MovieActor movieActor = new MovieActor();
+            movieActor.setMovie(movie);
+            movieActor.setActor(actor);
+            movieActor.setCharacterName(characterName);
+            movie.getActors().add(movieActorRepository.save(movieActor));
+        }
+        return movie;
     }
 
     // PA: Generuoti populiarumo ataskaitas
@@ -72,7 +84,7 @@ public class ModeratorService {
 
             // Skaičiuojame patvirtintus komentarus
             long commentCount = commentRepository.findByMovieId(movie.getId()).stream()
-                    .filter(c -> c.getStatus() == CommentStatus.APPROVED)
+                    .filter(c -> c.getStatus() == CommentStatus.PATVIRTINTAS)
                     .count();
 
             report.add(new PopularityReportDTO(movie.getTitle(), average, commentCount));

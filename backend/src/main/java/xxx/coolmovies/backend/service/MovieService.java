@@ -31,7 +31,7 @@ public class MovieService {
         dto.setId(movie.getId());
         dto.setTitle(movie.getTitle());
         dto.setDescription(movie.getDescription());
-        dto.setReleaseDate(movie.getReleaseDate());
+        dto.setReleaseYear(movie.getReleaseYear());
         return dto;
     }
 }

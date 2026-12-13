@@ -1,28 +1,37 @@
 package xxx.coolmovies.backend.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+import java.time.LocalDate;
 
-@Data
+@Getter
+@Setter
 @Entity
-@Table(name = "ratings", uniqueConstraints = {
-        // Užtikriname, kad vienas vartotojas vieną filmą gali įvertinti tik vieną kartą
-        @UniqueConstraint(columnNames = {"user_id", "movie_id"})
-})
+@Table(name = "Vertinimas",
+        uniqueConstraints = @UniqueConstraint(columnNames = {"fk_Naudotojasid_Naudotojas", "fk_Filmasid_Filmas"}))
 public class Rating {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_Vertinimas")
     private Long id;
 
-    @Column(nullable = false)
-    private Integer score; // Pvz., nuo 1 iki 10
+    @Column(name = "ivertis", nullable = false)
+    private Integer score;
+
+    @Column(name = "sukurimoData", nullable = false)
+    private LocalDate createdAt = LocalDate.now();
+
+    @Column(name = "redagavimoData")
+    private LocalDate editedAt;
 
     @ManyToOne
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "fk_Naudotojasid_Naudotojas", nullable = false)
     private User user;
 
     @ManyToOne
-    @JoinColumn(name = "movie_id", nullable = false)
+    @JoinColumn(name = "fk_Filmasid_Filmas", nullable = false)
     private Movie movie;
+
 }

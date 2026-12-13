@@ -1,38 +1,50 @@
 package xxx.coolmovies.backend.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import org.hibernate.annotations.CreationTimestamp;
+import lombok.Getter;
+import lombok.Setter;
+import java.time.LocalDate;
 
-import java.time.LocalDateTime;
-
-@Data
+@Getter
+@Setter
 @Entity
-@Table(name = "comments")
+@Table(name = "Komentaras")
 public class Comment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_Komentaras")
     private Long id;
 
-    @Column(nullable = false, length = 1000)
+    @Column(name = "tekstas", nullable = false)
     private String text;
 
-    @CreationTimestamp
-    private LocalDateTime createdAt;
+    @Column(name = "sukurimoData", nullable = false)
+    private LocalDate createdAt = LocalDate.now();
 
-    // Ryšys su vartotoju (kas parašė)
-    @ManyToOne
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
+    @Column(name = "redagavimoData")
+    private LocalDate editedAt;
 
-    // Ryšys su filmu (prie kurio parašė)
+    @Column(name = "moderavimoData")
+    private LocalDate moderatedAt;
+
+    @Column(name = "paslepimoPriezastis")
+    private String hideReason;
+
+    @Convert(converter = CommentStatus.Converter.class)
+    @Column(name = "fk_busena", nullable = false)
+    private CommentStatus status = CommentStatus.LAUKIA;
+
     @ManyToOne
-    @JoinColumn(name = "movie_id", nullable = false)
+    @JoinColumn(name = "fk_Filmasid_Filmas", nullable = false)
     private Movie movie;
 
-    // Comment.java fragmentas
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private CommentStatus status = CommentStatus.PENDING; // Numatytasis
+    @ManyToOne
+    @JoinColumn(name = "fk_autorius", nullable = false)
+    private User user;
+
+    @ManyToOne
+    @JoinColumn(name = "fk_moderatorius")
+    private User moderator;
+
 }

@@ -1,5 +1,6 @@
 package xxx.coolmovies.backend.service;
 
+import java.time.LocalDate;
 import org.springframework.stereotype.Service;
 import xxx.coolmovies.backend.dto.CommentRequestDTO;
 import xxx.coolmovies.backend.dto.RatingRequestDTO;
@@ -52,6 +53,7 @@ public class ReviewService {
         }
 
         comment.setText(dto.getText());
+        comment.setEditedAt(LocalDate.now());
         return commentRepository.save(comment);
     }
 
@@ -86,6 +88,9 @@ public class ReviewService {
         // Jei vartotojas jau vertino šį filmą, atnaujiname jo vertinimą, o ne kuriame naują
         Rating rating = ratingRepository.findByUserIdAndMovieId(userId, movieId).orElse(new Rating());
 
+        if (rating.getId() != null) {
+            rating.setEditedAt(LocalDate.now());
+        }
         rating.setScore(dto.getScore());
         rating.setUser(user);
         rating.setMovie(movie);
