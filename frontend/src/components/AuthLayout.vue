@@ -18,7 +18,7 @@ defineProps({
     </div>
     <aside class="self-start border-l-4 border-star pl-6">
       <p class="font-display text-3xl font-bold leading-snug sm:text-4xl">Viena paskyra.<br />Daugiau atradimų.</p>
-      <p class="mt-5 text-muted">Demonstracinė forma.<br />Laukai skirti būsimiems paskyros duomenims.</p>
+      <p class="mt-5 text-muted">Vertinkite filmus, komentuokite ir<br />kaupkite mėgstamus vienoje vietoje.</p>
     </aside>
   </div>
 </template>

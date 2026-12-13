@@ -7,7 +7,8 @@ export default defineConfig({
   plugins: [vue(), tailwindcss()],
   server: {
     proxy: {
-      '/api': 'http://localhost:8080',
+      // In Docker the backend is another container, given by BACKEND_URL (compose.yaml)
+      '/api': process.env.BACKEND_URL ?? 'http://localhost:8080',
     },
   },
 })
