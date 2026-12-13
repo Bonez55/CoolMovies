@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import MoviePoster from '../components/MoviePoster.vue'
-import { computed, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { findMovie, meta } from '../data/movies'
 import { useAddFavorite } from '../data/favorites'
 import { getComments, type Comment } from '../data/reviews'
@@ -11,6 +11,14 @@ const router = useRouter()
 const movie = computed(() => findMovie(props.id)!)
 const error = ref('')
 const addFavorite = useAddFavorite(router, error)
+
+// Shown once after writing a comment or rating; the query is dropped so that a reload does not repeat it
+const route = useRoute()
+const notice = ref(
+  route.query.komentaras === 'pridetas' ? 'Komentaras sėkmingai pridėtas.'
+    : route.query.vertinimas === 'issaugotas' ? 'Įvertinimas sėkmingai išsaugotas.' : '',
+)
+onMounted(() => { if (notice.value) router.replace({ path: route.path }) })
 
 const comments = ref<Comment[]>([])
 watch(() => props.id, async (id) => {
@@ -36,6 +44,7 @@ watch(() => props.id, async (id) => {
         <RouterLink :to="`/filmai/${id}/rekomenduoti`" class="btn">Rekomenduoti</RouterLink>
       </div>
       <p v-if="error" class="mt-4 font-semibold text-star" role="alert">{{ error }}</p>
+      <p v-else-if="notice" class="mt-4 font-semibold text-star" role="status">{{ notice }}</p>
     </div>
   </section>
 

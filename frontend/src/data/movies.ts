@@ -75,6 +75,9 @@ export const findMovie = (id: unknown) => movies.find((m) => m.id === Number(id)
 export const meta = (m: Movie) =>
   `${m.genre ?? 'Žanras'} · ${m.year ?? 'Metai'}`
 
+/** Films picked for the logged-in user, best match first. */
+export const getRecommendations = async () => (await api<MovieDTO[]>('GET', '/api/recommendations')).map(toMovie)
+
 /** Updates the average shown for a movie after the user rated it. */
 export function setAverage(id: number, average: number | null) {
   const movie = findMovie(id)

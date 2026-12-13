@@ -11,4 +11,8 @@ public interface RecommendationRepository extends JpaRepository<Recommendation, 
     @Modifying
     @Transactional
     void deleteByMovieId(Long movieId);
+
+    @Modifying
+    @Transactional
+    void deleteByUserId(Long userId);
 }
