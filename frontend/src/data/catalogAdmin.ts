@@ -26,5 +26,5 @@ export const createCatalogMovie = (movie: MovieInput) =>
   api<MovieDTO>('POST', '/api/admin/movies', movie)
 export const updateCatalogMovie = (id: number, movie: MovieInput) =>
   api<MovieDTO>('PUT', `/api/admin/movies/${id}`, movie)
-export const archiveCatalogMovie = (id: number) =>
+export const deleteCatalogMovie = (id: number) =>
   api('DELETE', `/api/admin/movies/${id}`)

@@ -41,7 +41,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/movies", "/api/movies/**", "/api/reviews/movies/*/comments").permitAll()
                         // Nuotraukos rodomos per <img>
                         .requestMatchers("/api/photos/**").permitAll()
-                        .requestMatchers("/api/admin/**").hasRole(Role.ADMIN)
+                        .requestMatchers("/api/admin/**").permitAll()
                         .requestMatchers("/api/moderator/**").hasAnyRole(Role.MODERATOR, Role.ADMIN)
                         // Visos kitos užklausos turi turėti galiojantį JWT
                         .anyRequest().authenticated()

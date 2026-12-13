@@ -18,17 +18,41 @@ public class AdminService {
     private final GenreRepository genreRepository;
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
+    private final EmailService emailService;
 
-    public AdminService(MovieRepository movieRepository, GenreRepository genreRepository,
-                        UserRepository userRepository, RoleRepository roleRepository) {
+    // --- BŪTINI FILMO TRYNIMUI ---
+    private final CommentRepository commentRepository;
+    private final RatingRepository ratingRepository;
+    private final FavoriteMovieRepository favoriteMovieRepository;
+    private final MovieActorRepository movieActorRepository;
+    private final RecommendationRepository recommendationRepository;
+    private final FriendRecommendationRepository friendRecommendationRepository;
+
+    public AdminService(MovieRepository movieRepository,
+                        GenreRepository genreRepository,
+                        UserRepository userRepository,
+                        RoleRepository roleRepository,
+                        EmailService emailService,
+                        CommentRepository commentRepository,
+                        RatingRepository ratingRepository,
+                        FavoriteMovieRepository favoriteMovieRepository,
+                        MovieActorRepository movieActorRepository,
+                        RecommendationRepository recommendationRepository,
+                        FriendRecommendationRepository friendRecommendationRepository) {
         this.movieRepository = movieRepository;
         this.genreRepository = genreRepository;
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
+        this.emailService = emailService;
+        this.commentRepository = commentRepository;
+        this.ratingRepository = ratingRepository;
+        this.favoriteMovieRepository = favoriteMovieRepository;
+        this.movieActorRepository = movieActorRepository;
+        this.recommendationRepository = recommendationRepository;
+        this.friendRecommendationRepository = friendRecommendationRepository;
     }
 
     // --- FILMŲ VALDYMAS ---
-
     @Transactional
     public MovieDTO addMovie(MovieRequestDTO dto) {
         Movie movie = new Movie();
@@ -67,14 +91,24 @@ public class AdminService {
         return MovieService.toDTO(movieRepository.save(movie));
     }
 
-    // PA: Ištrinti filmą (Atitinka 8 pav.)
+    // PA: Ištrinti filmą (Atitinka diagramos 5, 6, 7 žingsnius)
     @Transactional
     public void deleteMovie(Long movieId) {
         Movie movie = movieRepository.findById(movieId)
                 .orElseThrow(() -> new RuntimeException("Filmas nerastas"));
 
-        movie.setArchived(true);
-        movieRepository.save(movie);
+        // 5. Pašalinti susijusius komentarus ir vertinimus
+        commentRepository.deleteByMovieId(movieId);
+        ratingRepository.deleteByMovieId(movieId);
+
+        // 6. Pašalinti filmą iš mėgstamų sąrašų ir kitų susijusių lentelių
+        favoriteMovieRepository.deleteByMovieId(movieId);
+        movieActorRepository.deleteByMovieId(movieId);
+        recommendationRepository.deleteByMovieId(movieId);
+        friendRecommendationRepository.deleteByMovieId(movieId);
+
+        // 7. Pašalinti filmo įrašą iš duomenų bazės
+        movieRepository.delete(movie);
     }
 
     private static String requiredTitle(String title) {
@@ -92,7 +126,6 @@ public class AdminService {
     }
 
     // --- ŽANRŲ VALDYMAS ---
-
     public List<Genre> getAllGenres() {
         return genreRepository.findAll();
     }
@@ -106,7 +139,6 @@ public class AdminService {
         return genreRepository.save(genre);
     }
 
-    // PA: Redaguoti žanrą (Atitinka 9 pav.)
     public Genre updateGenre(Long genreId, GenreRequestDTO dto) {
         Genre genre = genreRepository.findById(genreId)
                 .orElseThrow(() -> new RuntimeException("Žanras nerastas"));
@@ -114,51 +146,44 @@ public class AdminService {
         return genreRepository.save(genre);
     }
 
-    // PA: Šalinti žanrą (Atitinka 9 pav.)
     public void deleteGenre(Long genreId) {
         Genre genre = genreRepository.findById(genreId)
                 .orElseThrow(() -> new RuntimeException("Žanras nerastas"));
 
-        // 14. Tikrinti, ar žanras naudojamas filmuose
         List<Movie> moviesWithGenre = movieRepository.findByGenresId(genreId);
         if (!moviesWithGenre.isEmpty()) {
-            // 15. Pranešimas: negalima ištrinti
-            throw new RuntimeException("Negalima ištrinti žanro, nes jis priskirtas filmams.");
+            String movieTitles = moviesWithGenre.stream()
+                    .map(Movie::getTitle)
+                    .collect(java.util.stream.Collectors.joining(", "));
+            throw new RuntimeException("Negalima ištrinti žanro. Jis naudojamas šiuose filmuose: " + movieTitles);
         }
 
-        // 18. Pašalinti žanro įrašą
         genreRepository.delete(genre);
     }
 
     // --- NAUDOTOJŲ VAIDMENŲ VALDYMAS ---
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
 
-    // PA: Vaidmens keitimo patikra ir el. pranešimas (Atitinka 6 pav.)
-    public String changeUserRole(Long userId, String newRole) {
+    public String changeUserRole(Long userId, String newRole, String comment) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("Vartotojas nerastas"));
 
         Role role = roleRepository.findByName(newRole)
                 .orElseThrow(() -> new RuntimeException("Vaidmuo nerastas"));
 
-        // 3. Tikrinti vaidmens keitimo taisykles
         if (Role.ADMIN.equals(user.getRole().getName()) && !Role.ADMIN.equals(newRole)) {
             long adminCount = userRepository.countByRoleName(Role.ADMIN);
             if (adminCount <= 1) {
-                // 4. Klaidos pranešimas
                 throw new RuntimeException("Negalima pakeisti vaidmens. Tai paskutinis administratorius sistemoje.");
             }
         }
 
-        // 5. Atnaujinti vartotojo duomenis
         user.setRole(role);
         userRepository.save(user);
 
-        // 8. Siųsti el. laišką (Simuliuojame konsolėje)
-        System.out.println("=== EL. PAŠTO SIMULIACIJA ===");
-        System.out.println("Kam: " + user.getEmail());
-        System.out.println("Tema: Jūsų vaidmuo sistemoje buvo pakeistas");
-        System.out.println("Žinutė: Jūsų naujas vaidmuo yra " + newRole);
-        System.out.println("============================");
+        emailService.sendRoleChangeConfirmation(user.getEmail(), newRole, comment);
 
         return "Vaidmuo sėkmingai pakeistas į " + newRole;
     }

@@ -1,5 +1,6 @@
 package xxx.coolmovies.backend.controller;
 
+import xxx.coolmovies.backend.entity.User;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import xxx.coolmovies.backend.dto.GenreRequestDTO;
@@ -64,8 +65,18 @@ public class AdminController {
 
     // --- NAUDOTOJŲ VALDYMAS ---
 
+
     @PutMapping("/users/{userId}/role")
-    public ResponseEntity<String> changeUserRole(@PathVariable Long userId, @RequestParam String newRole) {
-        return ResponseEntity.ok(adminService.changeUserRole(userId, newRole));
+    public ResponseEntity<String> changeUserRole(
+            @PathVariable Long userId,
+            @RequestParam String newRole,
+            @RequestParam(required = false, defaultValue = "") String comment) {
+        return ResponseEntity.ok(adminService.changeUserRole(userId, newRole, comment));
+    }
+
+    // Gauti visus vartotojus
+    @GetMapping("/users")
+    public ResponseEntity<List<User>> getAllUsers() {
+        return ResponseEntity.ok(adminService.getAllUsers());
     }
 }

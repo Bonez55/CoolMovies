@@ -14,7 +14,6 @@ public interface RatingRepository extends JpaRepository<Rating, Long> {
     List<Rating> findByMovieId(Long movieId);
     List<Rating> findByUserId(Long userId);
 
-    // Reikalinga filmo trynimui (8 pav.)
     @Modifying
     @Transactional
     void deleteByMovieId(Long movieId);

@@ -12,14 +12,9 @@ import java.util.List;
 @Repository
 public interface CommentRepository extends JpaRepository<Comment, Long> {
     List<Comment> findByMovieId(Long movieId);
-
-    // Filmo puslapiui: visi komentarai, išskyrus paslėptus, naujausi viršuje
     List<Comment> findByMovieIdAndStatusNotOrderByIdDesc(Long movieId, CommentStatus status);
-
-    // „Mano vertinimai": naudotojo komentarai, naujausi viršuje
     List<Comment> findByUserIdOrderByIdDesc(Long userId);
 
-    // Reikalinga filmo trynimui (8 pav.)
     @Modifying
     @Transactional
     void deleteByMovieId(Long movieId);
