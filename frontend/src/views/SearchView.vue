@@ -16,7 +16,7 @@ const search = () => router.push({ query: { q: query.value.trim() || undefined }
 </script>
 
 <template>
-  <PageTitle title="Paieškos langas" />
+  <PageTitle title="Paieška" />
   <form class="flex flex-wrap gap-3" role="search" @submit.prevent="search">
     <input class="input !w-auto flex-1 basis-72" v-model="query" type="search" aria-label="Paieška" placeholder="Įveskite filmo pavadinimą, aktorių arba raktažodį" />
     <button class="btn btn-primary sm:min-w-40">Ieškoti</button>

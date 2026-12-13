@@ -14,7 +14,7 @@ const rows: [string, (m: Movie) => string][] = [
 </script>
 
 <template>
-  <PageTitle title="Filmų palyginimo langas" />
+  <PageTitle title="Filmų palyginimas" />
   <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
     <h2 class="text-xl font-bold">Palyginkite pasirinktus filmus</h2>
     <RouterLink to="/filmai" class="btn">Grįžti į filmų sąrašą</RouterLink>

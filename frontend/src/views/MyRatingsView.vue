@@ -19,7 +19,7 @@ const rows = reactive(
 </script>
 
 <template>
-  <PageTitle title="Mano komentarų ir vertinimų langas" />
+  <PageTitle title="Mano vertinimai" />
 
   <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
     <h2 class="text-xl font-bold">Jūsų veikla vienoje vietoje</h2>

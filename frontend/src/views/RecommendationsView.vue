@@ -7,7 +7,7 @@ const picks = movies.slice(0, 3)
 </script>
 
 <template>
-  <PageTitle title="Rekomendacijų langas" />
+  <PageTitle title="Rekomendacijos" />
 
   <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
     <h2 class="text-xl font-bold">Filmai, kuriuos galite atrasti toliau</h2>

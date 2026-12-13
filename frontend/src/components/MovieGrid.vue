@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import MoviePoster from './MoviePoster.vue'
 import { computed } from 'vue'
 import { meta, type Movie } from '../data/movies'
 
@@ -12,25 +13,22 @@ const count = computed(() => {
 </script>
 
 <template>
-  <div class="mb-5 mt-10 flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
-    <h2 class="text-xl font-bold">{{ heading }}</h2>
-    <span class="text-sm text-muted">{{ count }} (pavyzdiniai duomenys)</span>
+  <div class="mb-5 mt-10 flex items-baseline justify-between gap-3">
+    <h2 class="text-2xl font-bold">{{ heading }}</h2>
+    <span class="text-sm text-muted">{{ count }}</span>
   </div>
-  <div class="grid grid-cols-[repeat(auto-fill,minmax(min(16rem,100%),1fr))] gap-6">
-    <article v-for="movie in items" :key="movie.id" class="card flex flex-col overflow-hidden hover:border-ink">
-      <div class="poster aspect-[4/3] !rounded-none">Filmo plakatas</div>
-      <div class="flex flex-1 flex-col p-4">
-        <h3 class="text-xl font-bold">{{ movie.title }}</h3>
-        <p class="mt-1 text-sm text-muted">{{ meta(movie) }}</p>
-        <p class="mt-3"><span aria-hidden="true" class="text-star">★</span> Įvertinimas: <strong>{{ movie.rating ?? '—' }}</strong> / 10</p>
-        <div class="mt-auto flex gap-3 pt-5 *:flex-1">
-          <slot :movie="movie">
-            <RouterLink :to="`/filmai/${movie.id}`" class="btn btn-primary">Peržiūrėti</RouterLink>
-          </slot>
-        </div>
+  <div class="grid grid-cols-2 gap-x-5 gap-y-8 md:grid-cols-3 lg:grid-cols-4">
+    <article v-for="movie in items" :key="movie.id" class="flex flex-col">
+      <RouterLink :to="`/filmai/${movie.id}`" class="relative block hover:opacity-90">
+        <MoviePoster :movie="movie" />
+        <span class="absolute left-2 top-2 rounded-sm bg-white px-2 py-0.5 text-sm font-semibold text-ink"><span class="text-star">★</span> {{ movie.rating ?? '—' }}</span>
+      </RouterLink>
+      <h3 class="mt-3 text-lg font-bold">{{ movie.title }}</h3>
+      <p class="text-sm text-muted">{{ meta(movie) }}</p>
+      <div class="mt-auto flex flex-wrap gap-2 pt-3 *:flex-1">
+        <slot :movie="movie" />
       </div>
     </article>
   </div>
-  <p class="mt-6 text-sm text-muted">Rodomi demonstraciniai filmų įrašai.</p>
+  <p v-if="!items.length" class="card p-10 text-center text-muted">Filmų nerasta.</p>
 </template>
-

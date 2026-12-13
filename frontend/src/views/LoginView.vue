@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { reactive } from 'vue'
+import { useRouter } from 'vue-router'
+import { isLoggedIn } from '../data/auth'
 import AuthLayout from '../components/AuthLayout.vue'
 import FormField from '../components/FormField.vue'
 
 const form = reactive({ email: '', password: '' })
-const message = ref('')
+const router = useRouter()
 
 function submit() {
-  // TODO: send `form` to the Spring Boot login endpoint
-  message.value = 'Prisijungimas dar neprijungtas prie serverio.'
+  // TODO: check `form` against the Spring Boot login endpoint. Demo: accepts any input.
+  isLoggedIn.value = true
+  router.push('/')
 }
 </script>
 
@@ -21,7 +24,6 @@ function submit() {
         <button type="submit" class="btn btn-primary">Prisijungti</button>
         <RouterLink to="/registracija" class="btn">Sukurti paskyrą</RouterLink>
       </div>
-      <p v-if="message" class="mt-4 font-semibold text-red-700" role="alert">{{ message }}</p>
     </form>
     <template #below>
       <RouterLink to="/" class="btn mt-5">Atgal į pradžią</RouterLink>

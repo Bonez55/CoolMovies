@@ -1,14 +1,38 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useRouter } from 'vue-router'
+import { isLoggedIn } from '../data/auth'
+
+const router = useRouter()
+const links = computed(() => [
+  ['/filmai', 'Filmai'],
+  ['/paieska', 'Paieška'],
+  ...(isLoggedIn.value
+    ? [['/megstami', 'Mėgstami filmai'], ['/rekomendacijos', 'Rekomendacijos'], ['/mano-vertinimai', 'Mano vertinimai']]
+    : []),
+])
+
+function logout() {
+  isLoggedIn.value = false
+  router.push('/')
+}
+</script>
+
 <template>
-  <header class="grid items-center gap-4 border-b border-line py-4 sm:grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr]">
-    <RouterLink to="/" class="font-display text-2xl font-bold tracking-tight">CoolMovies<span class="text-accent">.xxx</span></RouterLink>
-    <nav aria-label="Pagrindinis meniu" class="flex flex-wrap gap-1 sm:order-last sm:col-span-2 lg:order-none lg:col-span-1">
-      <RouterLink v-for="[to, text] in [['/filmai', 'Filmai'], ['/paieska', 'Paieška'], ['/megstami', 'Mėgstami filmai']]" :key="to" :to="to"
-        class="rounded-sm px-3 py-2 font-medium text-muted hover:bg-panel hover:text-ink" active-class="bg-panel !text-accent">{{ text }}</RouterLink>
-    </nav>
-    <div class="flex gap-3 sm:justify-end">
-      <RouterLink to="/prisijungimas" class="btn">Prisijungti</RouterLink>
-      <RouterLink to="/registracija" class="btn btn-primary">Registruotis</RouterLink>
+  <header class="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line py-5">
+    <RouterLink to="/" class="font-display text-2xl font-bold">CoolMovies<span class="text-accent">.xxx</span></RouterLink>
+    <div class="ml-auto flex gap-3 xl:order-last">
+      <template v-if="isLoggedIn">
+        <RouterLink to="/profilis" class="btn">Profilis</RouterLink>
+        <button type="button" class="btn" @click="logout">Atsijungti</button>
+      </template>
+      <template v-else>
+        <RouterLink to="/prisijungimas" class="btn">Prisijungti</RouterLink>
+        <RouterLink to="/registracija" class="btn btn-primary">Registruotis</RouterLink>
+      </template>
     </div>
+    <nav aria-label="Pagrindinis meniu" class="flex w-full flex-wrap gap-x-5 gap-y-1 xl:w-auto">
+      <RouterLink v-for="[to, text] in links" :key="to" :to="to" class="border-b-2 border-transparent py-1 font-semibold text-muted hover:text-ink" active-class="!border-accent !text-ink">{{ text }}</RouterLink>
+    </nav>
   </header>
 </template>
-

@@ -8,7 +8,7 @@ const items = computed(() => movies.filter((m) => favorites.has(m.id)))
 </script>
 
 <template>
-  <PageTitle title="Mėgstamų filmų langas" />
+  <PageTitle title="Mėgstami filmai" />
   <div class="flex flex-wrap items-center justify-between gap-4">
     <h2 class="text-xl font-bold">Jūsų išsaugoti filmai</h2>
     <RouterLink to="/paieska" class="btn btn-primary">Ieškoti daugiau filmų</RouterLink>

@@ -16,7 +16,7 @@ const shown = computed(() => movies.filter((m) => !genre.value || !m.genre || m.
 </script>
 
 <template>
-  <PageTitle :title="genre ? 'Žanro filtro langas' : 'Filmų sąrašo langas'" />
+  <PageTitle :title="genre ? 'Filmai pagal žanrą' : 'Filmai'" />
   <div class="flex flex-wrap items-center gap-4">
     <template v-if="genre">
       <label class="flex items-center gap-2 font-semibold">Pasirinktas žanras:
