@@ -3,9 +3,10 @@ import AdminTitle from '../components/AdminTitle.vue'
 
 const areas = [
   { no: '01', title: 'Pridėti filmą', text: 'Naujo filmo duomenų forma.', to: '/administravimas/filmai/naujas' },
-  { no: '02', title: 'Redaguoti filmą', text: 'Esamo filmo informacijos maketas.', to: '/administravimas/filmai/redaguoti' },
-  { no: '03', title: 'Valdyti žanrus', text: 'Filmų žanrų sąrašas ir įvestis.', to: '/administravimas/zanrai' },
-  { no: '04', title: 'Valdyti vaidmenis', text: 'Vartotojų ir jų vaidmenų lentelė.', to: '/administravimas/vaidmenys' },
+  { no: '02', title: 'Redaguoti filmą', text: 'Redaguoti filmo katalogo duomenis.', to: '/administravimas/filmai/redaguoti' },
+  { no: '03', title: 'Archyvuoti filmą', text: 'Pašalinti filmą iš viešo katalogo.', to: '/administravimas/filmai/trinti' },
+  { no: '04', title: 'Valdyti žanrus', text: 'Filmų žanrų sąrašas ir įvestis.', to: '/administravimas/zanrai' },
+  { no: '05', title: 'Valdyti vaidmenis', text: 'Vartotojų ir jų vaidmenų lentelė.', to: '/administravimas/vaidmenys' },
 ]
 </script>
 

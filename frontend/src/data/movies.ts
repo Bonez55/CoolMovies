@@ -11,20 +11,24 @@ export interface Movie {
   rating?: number
   description?: string
   actors?: string[]
+  posterUrl?: string
+  genreIds?: number[]
 }
 
 // What the Spring Boot API returns (MovieDTO)
-interface MovieDTO {
+export interface MovieDTO {
   id: number
   title: string
   description: string | null
   releaseYear: number | null
   averageRating: number | null
   genres: string[]
+  genreIds: number[]
   actors: string[]
+  posterUrl: string | null
 }
 
-const toMovie = (m: MovieDTO): Movie => ({
+export const toMovie = (m: MovieDTO): Movie => ({
   id: m.id,
   title: m.title,
   genre: m.genres.length ? m.genres.join(', ') : undefined,
@@ -33,11 +37,20 @@ const toMovie = (m: MovieDTO): Movie => ({
   rating: m.averageRating ?? undefined,
   description: m.description ?? undefined,
   actors: m.actors,
+  posterUrl: m.posterUrl ?? undefined,
+  genreIds: m.genreIds,
 })
 
 // Filled from the API; views read them reactively
 export const movies = reactive<Movie[]>([])
 export const genres = reactive<string[]>([])
+
+export function upsertMovie(movieDto: MovieDTO) {
+  const updated = toMovie(movieDto)
+  const index = movies.findIndex((movie) => movie.id === updated.id)
+  if (index < 0) movies.push(updated)
+  else movies.splice(index, 1, updated)
+}
 
 let loading: Promise<void> | null = null
 
@@ -60,7 +73,7 @@ export function loadMovies(): Promise<void> {
 
 export const findMovie = (id: unknown) => movies.find((m) => m.id === Number(id))
 export const meta = (m: Movie) =>
-  `${m.genre ?? 'Žanras'} · ${m.year ?? 'Metai'} · ${m.duration ? `${m.duration} min.` : 'Trukmė'}`
+  `${m.genre ?? 'Žanras'} · ${m.year ?? 'Metai'}`
 
 /** Updates the average shown for a movie after the user rated it. */
 export function setAverage(id: number, average: number | null) {
