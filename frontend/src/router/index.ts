@@ -23,6 +23,7 @@ import CommentApprovalView from '../views/CommentApprovalView.vue'
 import CommentHidingView from '../views/CommentHidingView.vue'
 import ReportsView from '../views/ReportsView.vue'
 import ProfileView from '../views/ProfileView.vue'
+import RecommendMovieView from '../views/RecommendMovieView.vue'
 import { findMovie } from '../data/movies'
 import { isLoggedIn } from '../data/auth'
 
@@ -49,7 +50,7 @@ export default createRouter({
     { path: '/filmai/:id', name: 'movie', component: MovieView, props: true, beforeEnter: movieExists },
     movieForm('vertinti', 'rate'),
     movieForm('komentuoti', 'comment'),
-    movieForm('rekomenduoti', 'recommend'),
+    { path: '/filmai/:id/rekomenduoti', name: 'recommend', component: RecommendMovieView, props: true, beforeEnter: [loggedIn, movieExists] },
     { path: '/paieska', name: 'search', component: SearchView },
     { path: '/megstami', name: 'favorites', component: FavoritesView, beforeEnter: loggedIn },
     { path: '/megstami/:id/pasalinti', name: 'remove-favorite', component: RemoveFavoriteView, props: true, beforeEnter: [loggedIn, movieExists] },

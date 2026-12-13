@@ -27,4 +27,16 @@ public class EmailGateway {
                 + "Jūsų paskyra CoolMovies.xxx sistemoje sėkmingai sukurta.");
         mailSender.send(message);
     }
+
+    /** Throws MailException if the e-mail server does not accept the message. */
+    public void sendFriendRecommendation(String email, String senderName, String title, int year, String text) {
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setFrom(from);
+        message.setTo(email);
+        message.setSubject("CoolMovies.xxx: rekomenduojamas filmas „" + title + "“");
+        message.setText("Sveiki!\n\n"
+                + senderName + " rekomenduoja jums filmą „" + title + "“ (" + year + ")."
+                + (text.isEmpty() ? "" : "\n\nŽinutė:\n" + text));
+        mailSender.send(message);
+    }
 }
