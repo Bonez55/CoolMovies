@@ -26,6 +26,8 @@ import ProfileView from '../views/ProfileView.vue'
 import { findMovie } from '../data/movies'
 import { isLoggedIn } from '../data/auth'
 
+const loggedIn = () => isLoggedIn.value || '/prisijungimas'
+
 const movieExists = (to: RouteLocationNormalized) => (findMovie(to.params.id) ? true : '/filmai')
 
 const movieForm = (action: string, mode: string) => ({
@@ -49,9 +51,9 @@ export default createRouter({
     movieForm('komentuoti', 'comment'),
     movieForm('rekomenduoti', 'recommend'),
     { path: '/paieska', name: 'search', component: SearchView },
-    { path: '/megstami', name: 'favorites', component: FavoritesView },
-    { path: '/megstami/:id/pasalinti', name: 'remove-favorite', component: RemoveFavoriteView, props: true, beforeEnter: movieExists },
-    { path: '/profilis', name: 'profile', component: ProfileView, beforeEnter: () => isLoggedIn.value || '/prisijungimas' },
+    { path: '/megstami', name: 'favorites', component: FavoritesView, beforeEnter: loggedIn },
+    { path: '/megstami/:id/pasalinti', name: 'remove-favorite', component: RemoveFavoriteView, props: true, beforeEnter: [loggedIn, movieExists] },
+    { path: '/profilis', name: 'profile', component: ProfileView, beforeEnter: loggedIn },
     { path: '/rekomendacijos', name: 'recommendations', component: RecommendationsView },
     { path: '/mano-vertinimai', name: 'my-reviews', component: MyRatingsView },
 
