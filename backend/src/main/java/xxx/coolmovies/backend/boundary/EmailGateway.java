@@ -11,10 +11,13 @@ public class EmailGateway {
 
     private final JavaMailSender mailSender;
     private final String from;
+    private final String siteUrl;
 
-    public EmailGateway(JavaMailSender mailSender, @Value("${app.mail.from}") String from) {
+    public EmailGateway(JavaMailSender mailSender, @Value("${app.mail.from}") String from,
+                        @Value("${app.site-url:http://localhost:5173}") String siteUrl) {
         this.mailSender = mailSender;
         this.from = from;
+        this.siteUrl = siteUrl;
     }
 
     /** Throws MailException if the e-mail server does not accept the message. */
@@ -29,14 +32,16 @@ public class EmailGateway {
     }
 
     /** Throws MailException if the e-mail server does not accept the message. */
-    public void sendFriendRecommendation(String email, String senderName, String title, int year, String text) {
+    public void sendFriendRecommendation(String email, String senderName, Long movieId,
+                                         String title, int year, String text) {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setFrom(from);
         message.setTo(email);
         message.setSubject("CoolMovies.xxx: rekomenduojamas filmas „" + title + "“");
         message.setText("Sveiki!\n\n"
                 + senderName + " rekomenduoja jums filmą „" + title + "“ (" + year + ")."
-                + (text.isEmpty() ? "" : "\n\nŽinutė:\n" + text));
+                + (text.isEmpty() ? "" : "\n\nŽinutė:\n" + text)
+                + "\n\nPeržiūrėti filmą: " + siteUrl + "/filmai/" + movieId);
         mailSender.send(message);
     }
 }
