@@ -22,7 +22,6 @@ const shown = computed(() => movies.filter((m) => !genre.value || !m.genre || m.
       <label class="flex items-center gap-2 font-semibold">Pasirinktas žanras:
         <select v-model="genre" class="input !w-auto font-normal"><option v-for="g in genres" :key="g">{{ g }}</option></select>
       </label>
-      <span class="text-muted">Rodomi pasirinkto žanro filmai</span>
       <RouterLink to="/filmai" class="btn sm:ml-auto">Visi filmai</RouterLink>
     </template>
     <template v-else>
