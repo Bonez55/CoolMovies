@@ -13,15 +13,23 @@ const addFavorite = useAddFavorite(router, error)
 const term = computed(() => String(route.query.q ?? ''))
 const query = ref('')
 watch(term, (value) => (query.value = value), { immediate: true })
-// Title only for now; actors and keywords need the API
-const results = computed(() => movies.filter((m) => m.title.toLowerCase().includes(term.value.toLowerCase())))
+const results = computed(() => {
+  const q = term.value.trim().toLocaleLowerCase()
+  if (!q) return []
+  return movies.filter((m) =>
+    m.title.toLocaleLowerCase().includes(q) ||
+    m.description?.toLocaleLowerCase().includes(q) ||
+    m.genre?.toLocaleLowerCase().includes(q) ||
+    m.actors?.some((actor) => actor.toLocaleLowerCase().includes(q)),
+  )
+})
 const search = () => router.push({ query: { q: query.value.trim() || undefined } })
 </script>
 
 <template>
   <PageTitle title="Paieška" />
   <form class="flex flex-wrap gap-3" role="search" @submit.prevent="search">
-    <input class="input !w-auto flex-1 basis-72" v-model="query" type="search" aria-label="Paieška" placeholder="Įveskite filmo pavadinimą, aktorių arba raktažodį" />
+    <input class="input !w-auto flex-1 basis-72" v-model="query" type="search" aria-label="Paieška" placeholder="Filmo pavadinimas, žanras, aktorius arba aprašymo raktažodis" />
     <button class="btn btn-primary sm:min-w-40">Ieškoti</button>
   </form>
   <p v-if="error" class="mt-4 font-semibold text-red-700" role="alert">{{ error }}</p>

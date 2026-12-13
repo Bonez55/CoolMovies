@@ -14,6 +14,7 @@ import MyRatingsView from '../views/MyRatingsView.vue'
 import AdminDashboardView from '../views/AdminDashboardView.vue'
 import MovieCreateView from '../views/MovieCreateView.vue'
 import MovieEditView from '../views/MovieEditView.vue'
+import MovieDeleteView from '../views/MovieDeleteView.vue'
 import GenresView from '../views/GenresView.vue'
 import RolesView from '../views/RolesView.vue'
 import DescriptionEditView from '../views/DescriptionEditView.vue'
@@ -67,6 +68,7 @@ export default createRouter({
     { path: '/administravimas', name: 'admin', component: AdminDashboardView },
     { path: '/administravimas/filmai/naujas', name: 'admin-movie-create', component: MovieCreateView },
     { path: '/administravimas/filmai/redaguoti', name: 'admin-movie-edit', component: MovieEditView },
+    { path: '/administravimas/filmai/trinti', name: 'admin-movie-delete', component: MovieDeleteView },
     { path: '/administravimas/zanrai', name: 'admin-genres', component: GenresView },
     { path: '/administravimas/vaidmenys', name: 'admin-roles', component: RolesView },
     { path: '/administravimas/aprasymai', name: 'admin-descriptions', component: DescriptionEditView },

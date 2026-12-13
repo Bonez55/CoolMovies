@@ -56,7 +56,6 @@ watch(() => props.id, async (id) => {
       </div>
     </div>
     <dl class="self-start border-t-4 border-ink pt-4 [&_dd]:mb-4 [&_dt]:text-sm [&_dt]:text-muted">
-      <dt>Režisierius</dt><dd>—</dd>
       <dt>Aktoriai</dt><dd>{{ movie.actors?.length ? movie.actors.join(', ') : '—' }}</dd>
     </dl>
   </div>
