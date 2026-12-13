@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import MoviePoster from '../components/MoviePoster.vue'
-import { computed } from 'vue'
-import { findMovie, favorites, meta } from '../data/movies'
+import { computed, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { findMovie, meta } from '../data/movies'
+import { useAddFavorite } from '../data/favorites'
 
 const props = defineProps<{ id: string }>()
 const movie = computed(() => findMovie(props.id)!)
+const error = ref('')
+const addFavorite = useAddFavorite(useRouter(), error)
 </script>
 
 <template>
@@ -16,9 +20,10 @@ const movie = computed(() => findMovie(props.id)!)
       <p class="mt-5 text-3xl font-bold"><span class="text-star">★</span> {{ movie.rating ?? '—' }}<span class="text-base font-normal text-white/70"> / 10</span></p>
       <div class="mt-6 flex flex-wrap gap-3 text-ink">
         <RouterLink :to="`/filmai/${id}/vertinti`" class="btn btn-primary">Įvertinti filmą</RouterLink>
-        <button class="btn" :disabled="favorites.has(movie.id)" @click="favorites.add(movie.id)">{{ favorites.has(movie.id) ? 'Mėgstamuose' : 'Į mėgstamus' }}</button>
+        <button class="btn" @click="addFavorite(movie.id)">Į mėgstamus</button>
         <RouterLink :to="`/filmai/${id}/rekomenduoti`" class="btn">Rekomenduoti</RouterLink>
       </div>
+      <p v-if="error" class="mt-4 font-semibold text-star" role="alert">{{ error }}</p>
     </div>
   </section>
 

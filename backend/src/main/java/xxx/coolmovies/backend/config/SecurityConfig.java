@@ -3,6 +3,7 @@ package xxx.coolmovies.backend.config;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.context.annotation.Bean;
+import org.springframework.http.HttpMethod;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -32,6 +33,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // Leidžiame registraciją ir prisijungimą be tokeno
                         .requestMatchers("/api/auth/**").permitAll()
+                        // Filmų sąrašą gali matyti ir svečias
+                        .requestMatchers(HttpMethod.GET, "/api/movies").permitAll()
                         // Nuotraukos rodomos per <img>; /error leidžiama, kad klaida neatrodytų kaip 403
                         .requestMatchers("/api/photos/**", "/error").permitAll()
                         // Visos kitos užklausos turi turėti galiojantį JWT

@@ -172,3 +172,16 @@ INSERT INTO PaskyrosBusena (id_PaskyrosBusena, pavadinimas)
 VALUES (1,'AKTYVI'), (2,'UŽBLOKUOTA') ON CONFLICT DO NOTHING;
 INSERT INTO Vaidmuo (id_Vaidmuo, pavadinimas)
 VALUES (1,'Naudotojas'), (2,'Moderatorius'), (3,'Administratorius') ON CONFLICT DO NOTHING;
+
+-- Sample films, added only while the table is empty (remove once films can be added in the app)
+INSERT INTO Filmas (pavadinimas, isleidimoMetai, aprasymas, archyvuotas, sukurimoData)
+SELECT v.pavadinimas, v.metai, v.aprasymas, false, CURRENT_DATE
+FROM (VALUES
+  ('Interstellar', 2014, 'Astronautai ieško žmonijai naujų namų.'),
+  ('Inception', 2010, 'Vagis įsibrauna į žmonių sapnus.'),
+  ('The Matrix', 1999, 'Programuotojas sužino, kad jo pasaulis netikras.'),
+  ('Parasite', 2019, 'Neturtinga šeima įsidarbina turtingos namuose.'),
+  ('Amelie', 2001, 'Paryžietė slapta keičia aplinkinių gyvenimus.'),
+  ('Whiplash', 2014, 'Jaunas būgnininkas ir reiklus mokytojas.')
+) AS v(pavadinimas, metai, aprasymas)
+WHERE NOT EXISTS (SELECT 1 FROM Filmas);

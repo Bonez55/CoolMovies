@@ -55,7 +55,7 @@ export async function authRequest(path: string, init: RequestInit = {}) {
     logout()
     throw new Error('Sesija baigėsi. Prisijunkite iš naujo.')
   }
-  if (response.status === 400) throw new Error(await response.text())
+  if (response.status === 400 || response.status === 409) throw new Error(await response.text())
   if (!response.ok) throw new Error(unreachable)
   return response.json()
 }
