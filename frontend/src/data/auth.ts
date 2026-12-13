@@ -23,20 +23,39 @@ export function logout() {
   session.value = null
 }
 
+const unreachable = 'Nepavyko pasiekti serverio. Bandykite dar kartą.'
+
 // The backend answers errors with a plain text message meant for the user
-async function post(path: string, body: object) {
-  const unreachable = 'Nepavyko pasiekti serverio. Bandykite dar kartą.'
-  let response: Response
+async function request(path: string, init?: RequestInit) {
   try {
-    response = await fetch(path, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-    })
+    return await fetch(path, init)
   } catch {
     throw new Error(unreachable)
   }
+}
+
+async function post(path: string, body: object) {
+  const response = await request(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
   if ([400, 401, 409].includes(response.status)) throw new Error(await response.text())
+  if (!response.ok) throw new Error(unreachable)
+  return response.json()
+}
+
+// Requests of a logged-in user. An expired or unknown token ends the session.
+export async function authRequest(path: string, init: RequestInit = {}) {
+  const response = await request(path, {
+    ...init,
+    headers: { Authorization: `Bearer ${session.value?.token}` },
+  })
+  if (response.status === 401 || response.status === 403) {
+    logout()
+    throw new Error('Sesija baigėsi. Prisijunkite iš naujo.')
+  }
+  if (response.status === 400) throw new Error(await response.text())
   if (!response.ok) throw new Error(unreachable)
   return response.json()
 }

@@ -2,7 +2,6 @@ import { createRouter, createWebHistory, type RouteLocationNormalized } from 'vu
 import HomeView from '../views/HomeView.vue'
 import LoginView from '../views/LoginView.vue'
 import RegisterView from '../views/RegisterView.vue'
-import PlaceholderView from '../views/PlaceholderView.vue'
 import MoviesView from '../views/MoviesView.vue'
 import MovieView from '../views/MovieView.vue'
 import MovieFormView from '../views/MovieFormView.vue'
@@ -23,14 +22,9 @@ import CommentModerationView from '../views/CommentModerationView.vue'
 import CommentApprovalView from '../views/CommentApprovalView.vue'
 import CommentHidingView from '../views/CommentHidingView.vue'
 import ReportsView from '../views/ReportsView.vue'
+import ProfileView from '../views/ProfileView.vue'
 import { findMovie } from '../data/movies'
-
-const placeholder = (path: string, name: string, title: string) => ({
-  path,
-  name,
-  component: PlaceholderView,
-  props: { title },
-})
+import { isLoggedIn } from '../data/auth'
 
 const movieExists = (to: RouteLocationNormalized) => (findMovie(to.params.id) ? true : '/filmai')
 
@@ -57,7 +51,7 @@ export default createRouter({
     { path: '/paieska', name: 'search', component: SearchView },
     { path: '/megstami', name: 'favorites', component: FavoritesView },
     { path: '/megstami/:id/pasalinti', name: 'remove-favorite', component: RemoveFavoriteView, props: true, beforeEnter: movieExists },
-    placeholder('/profilis', 'profile', 'Redaguoti profilį'),
+    { path: '/profilis', name: 'profile', component: ProfileView, beforeEnter: () => isLoggedIn.value || '/prisijungimas' },
     { path: '/rekomendacijos', name: 'recommendations', component: RecommendationsView },
     { path: '/mano-vertinimai', name: 'my-reviews', component: MyRatingsView },
 

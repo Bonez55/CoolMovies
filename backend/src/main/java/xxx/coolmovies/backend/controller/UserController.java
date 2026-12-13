@@ -2,7 +2,6 @@ package xxx.coolmovies.backend.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import xxx.coolmovies.backend.dto.UserProfileDTO;
 import xxx.coolmovies.backend.entity.Movie;
 import xxx.coolmovies.backend.service.UserService;
 
@@ -17,18 +16,6 @@ public class UserController {
 
     public UserController(UserService userService) {
         this.userService = userService;
-    }
-
-    // Gauti profilio informaciją
-    @GetMapping("/{userId}/profile")
-    public ResponseEntity<UserProfileDTO> getProfile(@PathVariable Long userId) {
-        return ResponseEntity.ok(userService.getUserProfile(userId));
-    }
-
-    // Atnaujinti profilio informaciją
-    @PutMapping("/{userId}/profile")
-    public ResponseEntity<UserProfileDTO> updateProfile(@PathVariable Long userId, @RequestBody UserProfileDTO dto) {
-        return ResponseEntity.ok(userService.updateUserProfile(userId, dto));
     }
 
     // Pridėti filmą į mėgstamus
