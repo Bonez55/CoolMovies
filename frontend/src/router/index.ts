@@ -9,6 +9,7 @@ import CompareView from '../views/CompareView.vue'
 import SearchView from '../views/SearchView.vue'
 import FavoritesView from '../views/FavoritesView.vue'
 import RemoveFavoriteView from '../views/RemoveFavoriteView.vue'
+import RemoveReviewView from '../views/RemoveReviewView.vue'
 import RecommendationsView from '../views/RecommendationsView.vue'
 import MyRatingsView from '../views/MyRatingsView.vue'
 import AdminDashboardView from '../views/AdminDashboardView.vue'
@@ -60,8 +61,10 @@ export default createRouter({
     { path: '/megstami', name: 'favorites', component: FavoritesView, beforeEnter: loggedIn },
     { path: '/megstami/:id/pasalinti', name: 'remove-favorite', component: RemoveFavoriteView, props: true, beforeEnter: [loggedIn, movieExists] },
     { path: '/profilis', name: 'profile', component: ProfileView, beforeEnter: loggedIn },
-    { path: '/rekomendacijos', name: 'recommendations', component: RecommendationsView },
+    { path: '/rekomendacijos', name: 'recommendations', component: RecommendationsView, beforeEnter: loggedIn },
     { path: '/mano-vertinimai', name: 'my-reviews', component: MyRatingsView, beforeEnter: loggedIn },
+    { path: '/mano-vertinimai/:id/vertinimas/pasalinti', name: 'remove-rating', component: RemoveReviewView, props: true, beforeEnter: [loggedIn, movieExists] },
+    { path: '/mano-vertinimai/:id/komentaras/:commentId/pasalinti', name: 'remove-comment', component: RemoveReviewView, props: true, beforeEnter: [loggedIn, movieExists] },
 
     // Administravimas
     { path: '/administravimas', name: 'admin', component: AdminDashboardView },

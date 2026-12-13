@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import PageTitle from '../components/PageTitle.vue'
 import DataTable from '../components/DataTable.vue'
 import RatingPicker from '../components/RatingPicker.vue'
 import CommentPicker from '../components/CommentPicker.vue'
-import { addComment, deleteComment, editComment, getMyReviews, saveRating } from '../data/reviews'
+import { addComment, editComment, getMyReviews, saveRating } from '../data/reviews'
 
 interface Row { id: number; title: string; rating: number | null; comment: string; commentId: number | null }
 
+const router = useRouter()
 const rows = ref<Row[]>([])
 
 onMounted(async () => {
@@ -24,12 +26,13 @@ onMounted(async () => {
   }
 })
 
-// The pickers save immediately; on failure the old value comes back
+// The pickers save immediately; on failure the old value comes back. Removing is confirmed in its own window.
 async function setRating(r: Row, value: number | null) {
+  if (value === null) return router.push(`/mano-vertinimai/${r.id}/vertinimas/pasalinti`)
   const old = r.rating
   r.rating = value
   try {
-    r.rating = await saveRating(r.id, value)
+    r.rating = await saveRating(r.id, value, old !== null)
   } catch (e) {
     r.rating = old
     alert((e as Error).message)
@@ -39,12 +42,10 @@ async function setRating(r: Row, value: number | null) {
 async function setComment(r: Row, value: string) {
   const old = r.comment
   if (value === old) return
+  if (!value) return router.push(`/mano-vertinimai/${r.id}/komentaras/${r.commentId}/pasalinti`)
   r.comment = value
   try {
-    if (!value) {
-      if (r.commentId !== null) await deleteComment(r.commentId)
-      r.commentId = null
-    } else if (r.commentId !== null) {
+    if (r.commentId !== null) {
       await editComment(r.commentId, value)
     } else {
       r.commentId = (await addComment(r.id, value)).id

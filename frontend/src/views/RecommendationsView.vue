@@ -1,10 +1,24 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import PageTitle from '../components/PageTitle.vue'
 import MovieGrid from '../components/MovieGrid.vue'
-import { movies } from '../data/movies'
+import { isLoggedIn } from '../data/auth'
+import { getRecommendations, type Movie } from '../data/movies'
 
-const picks = computed(() => movies.slice(0, 3))
+// «boundary» „Rekomendacijų langas"
+const router = useRouter()
+const picks = ref<Movie[] | null>(null)
+const error = ref('')
+
+onMounted(async () => {
+  try {
+    picks.value = await getRecommendations()
+  } catch (e) {
+    if (!isLoggedIn.value) router.push('/prisijungimas')
+    else error.value = (e as Error).message
+  }
+})
 </script>
 
 <template>
@@ -15,6 +29,8 @@ const picks = computed(() => movies.slice(0, 3))
     <span class="text-muted">Pagal jūsų pomėgius</span>
   </div>
 
-  <MovieGrid heading="Filmų pasirinkimas" :items="picks" />
+  <p v-if="error" class="mt-6 font-semibold text-red-700" role="alert">{{ error }}</p>
+  <p v-else-if="!picks" class="mt-6 text-muted">Kraunama...</p>
+  <MovieGrid v-else heading="Filmų pasirinkimas" :items="picks" />
 </template>
 

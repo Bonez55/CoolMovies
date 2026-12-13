@@ -40,11 +40,11 @@ export async function getMyRating(movieId: number) {
   return (await api<RatingDTO>('GET', `/api/reviews/movies/${movieId}/rate`)).score
 }
 
-/** Saves the user's rating (null removes it) and updates the movie's average. */
-export async function saveRating(movieId: number, score: number | null) {
+/** Saves the user's rating (null removes it, `edit` changes an existing one) and updates the movie's average. */
+export async function saveRating(movieId: number, score: number | null, edit = false) {
   const result = score === null
     ? await api<RatingDTO>('DELETE', `/api/reviews/movies/${movieId}/rate`)
-    : await api<RatingDTO>('POST', `/api/reviews/movies/${movieId}/rate`, { score })
+    : await api<RatingDTO>(edit ? 'PUT' : 'POST', `/api/reviews/movies/${movieId}/rate`, { score })
   setAverage(movieId, result.averageRating)
   return result.score
 }
