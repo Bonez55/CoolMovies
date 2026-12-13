@@ -185,3 +185,24 @@ FROM (VALUES
   ('Whiplash', 2014, 'Jaunas būgnininkas ir reiklus mokytojas.')
 ) AS v(pavadinimas, metai, aprasymas)
 WHERE NOT EXISTS (SELECT 1 FROM Filmas);
+
+-- Sample genres for filtering, and genres of the sample films (matched by name, safe to repeat)
+INSERT INTO Zanras (pavadinimas)
+VALUES ('drama'), ('komedija'), ('trileris'), ('fantastika') ON CONFLICT DO NOTHING;
+
+INSERT INTO FilmoZanras (fk_Zanrasid_Zanras, fk_Filmasid_Filmas)
+SELECT z.id_Zanras, f.id_Filmas
+FROM (VALUES
+  ('Interstellar', 'fantastika'),
+  ('Inception', 'fantastika'),
+  ('Inception', 'trileris'),
+  ('The Matrix', 'fantastika'),
+  ('Parasite', 'trileris'),
+  ('Parasite', 'drama'),
+  ('Amelie', 'komedija'),
+  ('Whiplash', 'drama')
+) AS v (filmas, zanras)
+JOIN Filmas f ON f.pavadinimas = v.filmas
+JOIN Zanras z ON z.pavadinimas = v.zanras
+WHERE true
+ON CONFLICT DO NOTHING;

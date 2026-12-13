@@ -39,7 +39,7 @@ function saveEdit(close: () => void) {
         </template>
 
         <form v-else @submit.prevent="saveEdit(close)">
-          <textarea class="input !h-auto py-2" v-model="draft" rows="3" maxlength="300" placeholder="Įveskite komentarą..." aria-label="Komentaras" />
+          <textarea class="input !h-auto py-2" v-model="draft" rows="3" maxlength="255" placeholder="Įveskite komentarą..." aria-label="Komentaras" />
           <div class="mt-2 grid grid-cols-2 gap-2">
             <button type="submit" class="pick-btn primary">Išsaugoti</button>
             <button type="button" class="pick-btn" @click="editing = false">Atšaukti</button>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import AdminTitle from '../components/AdminTitle.vue'
 import DataTable from '../components/DataTable.vue'
 import SelectBox from '../components/SelectBox.vue'
@@ -12,7 +12,7 @@ const formats = ['PDF', 'CSV']
 const type = ref(types[0])
 const period = ref(periods[1])
 const format = ref(formats[0])
-const rows = movies.slice(0, 4)
+const rows = computed(() => movies.slice(0, 4))
 
 const generate = () => console.log('Generuoti (demo):', { type: type.value, period: period.value, format: format.value })
 const download = (kind: 'PDF' | 'CSV') => console.log('Atsisiųsti (demo):', kind)

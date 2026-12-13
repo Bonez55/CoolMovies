@@ -11,8 +11,7 @@ const genre = computed({
   get: () => route.query.zanras as string | undefined,
   set: (zanras) => router.push({ query: { zanras } }),
 })
-// Sample movies have no genre yet, so they match every filter
-const shown = computed(() => movies.filter((m) => !genre.value || !m.genre || m.genre === genre.value))
+const shown = computed(() => movies.filter((m) => !genre.value || m.genres?.includes(genre.value)))
 </script>
 
 <template>

@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { login } from '../data/auth'
 import AuthLayout from '../components/AuthLayout.vue'
 import FormField from '../components/FormField.vue'
 
 const form = reactive({ email: '', password: '' })
 const router = useRouter()
+const route = useRoute()
 const error = ref('')
 const busy = ref(false)
 
@@ -15,7 +16,9 @@ async function submit() {
   busy.value = true
   try {
     await login(form.email, form.password)
-    router.push('/')
+    // Back to the page that asked to log in (only paths inside this site)
+    const back = String(route.query.redirect ?? '')
+    router.push(back.startsWith('/') && !back.startsWith('//') ? back : '/')
   } catch (e) {
     error.value = (e as Error).message
   } finally {

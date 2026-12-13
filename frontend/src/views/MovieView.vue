@@ -1,14 +1,26 @@
 <script setup lang="ts">
 import MoviePoster from '../components/MoviePoster.vue'
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { findMovie, meta } from '../data/movies'
 import { useAddFavorite } from '../data/favorites'
+import { getComments, type Comment } from '../data/reviews'
 
 const props = defineProps<{ id: string }>()
+const router = useRouter()
 const movie = computed(() => findMovie(props.id)!)
 const error = ref('')
-const addFavorite = useAddFavorite(useRouter(), error)
+const addFavorite = useAddFavorite(router, error)
+
+const comments = ref<Comment[]>([])
+watch(() => props.id, async (id) => {
+  comments.value = []
+  try {
+    comments.value = await getComments(Number(id))
+  } catch (e) {
+    console.error('Nepavyko įkelti komentarų:', e)
+  }
+}, { immediate: true })
 </script>
 
 <template>
@@ -30,19 +42,22 @@ const addFavorite = useAddFavorite(useRouter(), error)
   <div class="mt-10 grid gap-10 md:grid-cols-[1fr_18rem]">
     <div>
       <h2 class="text-2xl font-bold">Apie filmą</h2>
-      <p class="mt-3 max-w-prose text-lg">Čia pateikiamas trumpas filmo aprašymas, siužeto santrauka ir pagrindinė informacija.</p>
+      <p class="mt-3 max-w-prose text-lg">{{ movie.description ?? 'Filmo aprašymas dar nepateiktas.' }}</p>
       <div class="mb-4 mt-10 flex items-center justify-between gap-3">
         <h2 class="text-2xl font-bold">Komentarai</h2>
         <RouterLink :to="`/filmai/${id}/komentuoti`" class="btn">Komentuoti</RouterLink>
       </div>
-      <article class="card p-5">
-        <div class="flex justify-between gap-4 font-semibold"><span>Vartotojo vardas</span><span class="text-muted">— / 10</span></div>
-        <p class="mt-2 text-muted">Čia bus rodomas vartotojo komentaras apie filmą.</p>
-      </article>
+      <div class="grid gap-4">
+        <article v-for="c in comments" :key="c.id" class="card p-5">
+          <div class="flex justify-between gap-4 font-semibold"><span>{{ c.username }}</span><span class="text-muted">{{ c.rating ?? '—' }} / 10</span></div>
+          <p class="mt-2 text-muted">{{ c.text }}</p>
+        </article>
+        <p v-if="!comments.length" class="text-muted">Komentarų dar nėra.</p>
+      </div>
     </div>
     <dl class="self-start border-t-4 border-ink pt-4 [&_dd]:mb-4 [&_dt]:text-sm [&_dt]:text-muted">
-      <dt>Režisierius</dt><dd>Vardas ir pavardė</dd>
-      <dt>Aktoriai</dt><dd>Aktorius 1, aktorius 2, aktorius 3</dd>
+      <dt>Režisierius</dt><dd>—</dd>
+      <dt>Aktoriai</dt><dd>{{ movie.actors?.length ? movie.actors.join(', ') : '—' }}</dd>
     </dl>
   </div>
 </template>
