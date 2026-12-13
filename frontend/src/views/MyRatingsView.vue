@@ -1,21 +1,59 @@
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { onMounted, ref } from 'vue'
 import PageTitle from '../components/PageTitle.vue'
 import DataTable from '../components/DataTable.vue'
 import RatingPicker from '../components/RatingPicker.vue'
 import CommentPicker from '../components/CommentPicker.vue'
-import { movies } from '../data/movies'
+import { addComment, deleteComment, editComment, getMyReviews, saveRating } from '../data/reviews'
 
-// demo: one row per comment state shown in the mock (sample / preset / preset / empty)
-const comments = ['Pavyzdinio komentaro tekstas...', 'Puikus filmas!', 'Verta pažiūrėti.', '']
-const rows = reactive(
-  movies.slice(0, 4).map((m, i) => ({
-    id: m.id,
-    title: m.title,
-    rating: (m.rating ?? null) as number | null,
-    comment: comments[i] ?? '',
-  })),
-)
+interface Row { id: number; title: string; rating: number | null; comment: string; commentId: number | null }
+
+const rows = ref<Row[]>([])
+
+onMounted(async () => {
+  try {
+    rows.value = (await getMyReviews()).map((r) => ({
+      id: r.movieId,
+      title: r.title,
+      rating: r.rating,
+      comment: r.comment ?? '',
+      commentId: r.commentId,
+    }))
+  } catch (e) {
+    alert((e as Error).message)
+  }
+})
+
+// The pickers save immediately; on failure the old value comes back
+async function setRating(r: Row, value: number | null) {
+  const old = r.rating
+  r.rating = value
+  try {
+    r.rating = await saveRating(r.id, value)
+  } catch (e) {
+    r.rating = old
+    alert((e as Error).message)
+  }
+}
+
+async function setComment(r: Row, value: string) {
+  const old = r.comment
+  if (value === old) return
+  r.comment = value
+  try {
+    if (!value) {
+      if (r.commentId !== null) await deleteComment(r.commentId)
+      r.commentId = null
+    } else if (r.commentId !== null) {
+      await editComment(r.commentId, value)
+    } else {
+      r.commentId = (await addComment(r.id, value)).id
+    }
+  } catch (e) {
+    r.comment = old
+    alert((e as Error).message)
+  }
+}
 </script>
 
 <template>
@@ -38,8 +76,8 @@ const rows = reactive(
     <tbody>
       <tr v-for="r in rows" :key="r.id">
         <td class="font-semibold">{{ r.title }}</td>
-        <td><RatingPicker v-model="r.rating" /></td>
-        <td><CommentPicker v-model="r.comment" /></td>
+        <td><RatingPicker :model-value="r.rating" @update:model-value="setRating(r, $event)" /></td>
+        <td><CommentPicker :model-value="r.comment" @update:model-value="setComment(r, $event)" /></td>
         <td><RouterLink :to="`/filmai/${r.id}`" class="btn">Peržiūrėti</RouterLink></td>
       </tr>
     </tbody>

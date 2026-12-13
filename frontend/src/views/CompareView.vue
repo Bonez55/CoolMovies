@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import PageTitle from '../components/PageTitle.vue'
 import { movies, type Movie } from '../data/movies'
 
 // The design has no selection step, so compare the first two
-const selected = movies.slice(0, 2)
+const selected = computed(() => movies.slice(0, 2))
 const rows: [string, (m: Movie) => string][] = [
   ['Žanras', (m) => m.genre ?? 'Žanro vieta'],
   ['Metai', (m) => String(m.year ?? '—')],

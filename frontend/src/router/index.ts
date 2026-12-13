@@ -24,19 +24,24 @@ import CommentHidingView from '../views/CommentHidingView.vue'
 import ReportsView from '../views/ReportsView.vue'
 import ProfileView from '../views/ProfileView.vue'
 import RecommendMovieView from '../views/RecommendMovieView.vue'
-import { findMovie } from '../data/movies'
+import { findMovie, loadMovies } from '../data/movies'
 import { isLoggedIn } from '../data/auth'
 
-const loggedIn = () => isLoggedIn.value || '/prisijungimas'
+const movieExists = async (to: RouteLocationNormalized) => {
+  await loadMovies()
+  return findMovie(to.params.id) ? true : '/filmai'
+}
 
-const movieExists = (to: RouteLocationNormalized) => (findMovie(to.params.id) ? true : '/filmai')
+// Pages that save data for the user: send guests to the login page and back afterwards
+const loggedIn = (to: RouteLocationNormalized) =>
+  isLoggedIn.value ? true : { path: '/prisijungimas', query: { redirect: to.fullPath } }
 
 const movieForm = (action: string, mode: string) => ({
   path: `/filmai/:id/${action}`,
   name: mode,
   component: MovieFormView,
   props: (route: RouteLocationNormalized) => ({ id: route.params.id, mode }),
-  beforeEnter: movieExists,
+  beforeEnter: [loggedIn, movieExists],
 })
 
 export default createRouter({
@@ -56,7 +61,7 @@ export default createRouter({
     { path: '/megstami/:id/pasalinti', name: 'remove-favorite', component: RemoveFavoriteView, props: true, beforeEnter: [loggedIn, movieExists] },
     { path: '/profilis', name: 'profile', component: ProfileView, beforeEnter: loggedIn },
     { path: '/rekomendacijos', name: 'recommendations', component: RecommendationsView },
-    { path: '/mano-vertinimai', name: 'my-reviews', component: MyRatingsView },
+    { path: '/mano-vertinimai', name: 'my-reviews', component: MyRatingsView, beforeEnter: loggedIn },
 
     // Administravimas
     { path: '/administravimas', name: 'admin', component: AdminDashboardView },

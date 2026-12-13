@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import PageTitle from '../components/PageTitle.vue'
 import SideLayout from '../components/SideLayout.vue'
 import { findMovie } from '../data/movies'
+import { addComment, getMyRating, saveRating } from '../data/reviews'
 
 const props = defineProps<{ id: string; mode: 'rate' | 'comment' }>()
 const config = {
@@ -15,9 +17,31 @@ const rating = ref('')
 const text = ref('')
 const message = ref('')
 
-function submit() {
-  // TODO: send the value for this mode to the Spring Boot API
-  message.value = 'Forma dar neprijungta prie serverio.'
+const router = useRouter()
+const busy = ref(false)
+
+// Show the user's current rating so it can be changed
+onMounted(async () => {
+  if (props.mode !== 'rate') return
+  try {
+    const score = await getMyRating(Number(props.id))
+    if (score !== null && !rating.value) rating.value = String(score)
+  } catch { /* the form still works without it */ }
+})
+
+async function submit() {
+  if (busy.value) return
+  message.value = ''
+  busy.value = true
+  try {
+    if (props.mode === 'rate') await saveRating(Number(props.id), Number(rating.value))
+    else await addComment(Number(props.id), text.value.trim())
+    router.push(`/filmai/${props.id}`)
+  } catch (e) {
+    message.value = (e as Error).message
+  } finally {
+    busy.value = false
+  }
 }
 </script>
 

@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import MoviePoster from '../components/MoviePoster.vue'
 import { movies } from '../data/movies'
 import { isLoggedIn } from '../data/auth'
 
-const posters = movies.slice(0, 3)
+const posters = computed(() => movies.slice(0, 3))
 const tilts = ['-rotate-6 translate-y-4', 'z-10 -mx-6', 'rotate-6 translate-y-4']
 </script>
 

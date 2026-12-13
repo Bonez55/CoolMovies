@@ -60,6 +60,34 @@ export async function authRequest(path: string, init: RequestInit = {}) {
   return response.json()
 }
 
+/**
+ * Calls the backend API, sending the login token when there is one.
+ * The backend answers errors with a plain text message meant for the user.
+ */
+export async function api<T = unknown>(method: string, path: string, body?: unknown): Promise<T> {
+  const headers: Record<string, string> = {}
+  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  if (session.value) headers.Authorization = `Bearer ${session.value.token}`
+
+  let response: Response
+  try {
+    response = await fetch(path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) })
+  } catch {
+    throw new Error(unreachable)
+  }
+  // The token expired or the server was restarted: the user has to log in again
+  if (response.status === 401 && session.value) logout()
+
+  const text = await response.text()
+  if (!response.ok) {
+    const isMessage = text && text.length < 300 && !text.trimStart().startsWith('<') && !text.trimStart().startsWith('{')
+    throw new Error(isMessage ? text : unreachable)
+  }
+  if (!text) return undefined as T
+  try { return JSON.parse(text) as T } catch { return text as T }
+}
+
+
 export async function login(email: string, password: string) {
   const data = await post('/api/auth/login', { email, password })
   session.value = { email: data.email, token: data.token }

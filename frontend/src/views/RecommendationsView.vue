@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import PageTitle from '../components/PageTitle.vue'
 import MovieGrid from '../components/MovieGrid.vue'
 import { movies } from '../data/movies'
 
-const picks = movies.slice(0, 3)
+const picks = computed(() => movies.slice(0, 3))
 </script>
 
 <template>

@@ -21,10 +21,22 @@ public class MovieController {
     // PA: Peržiūrėti filmų sąrašą
     @GetMapping
     public ResponseEntity<List<MovieDTO>> getMovies(@RequestParam(required = false) String search) {
-        if (search != null && !search.isEmpty()) {
+        if (search != null && !search.isBlank()) {
             // PA: Ieškoti filmo pagal pavadinimą
-            return ResponseEntity.ok(movieService.searchMovies(search));
+            return ResponseEntity.ok(movieService.searchMovies(search.trim()));
         }
         return ResponseEntity.ok(movieService.getAllMovies());
+    }
+
+    // PA: Peržiūrėti filmo informaciją
+    @GetMapping("/{id}")
+    public ResponseEntity<MovieDTO> getMovie(@PathVariable Long id) {
+        return ResponseEntity.ok(movieService.getMovie(id));
+    }
+
+    // Žanrų pavadinimai filtravimui
+    @GetMapping("/genres")
+    public ResponseEntity<List<String>> getGenres() {
+        return ResponseEntity.ok(movieService.getGenreNames());
     }
 }
