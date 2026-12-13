@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
+import { MOCK } from '../data/mockMode'
 
 defineProps<{ title: string }>()
 const router = useRouter()

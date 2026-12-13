@@ -49,7 +49,7 @@ async function save(form: MovieInput) {
 </script>
 
 <template>
-  <AdminTitle title="Filmo redagavimo forma" />
+  <AdminTitle title="Filmo koregavimo forma" />
   <label v-if="movies.length" class="mb-6 block font-semibold">
     Pasirinkite filmą
     <select v-model.number="selectedId" class="input mt-2">

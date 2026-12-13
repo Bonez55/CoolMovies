@@ -19,7 +19,7 @@ function signOut() {
 </script>
 
 <template>
-  <header class="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line py-5">
+  <header class="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line py-5 print:hidden">
     <RouterLink to="/" class="font-display text-2xl font-bold">CoolMovies<span class="text-accent">.xxx</span></RouterLink>
     <div class="ml-auto flex gap-3 xl:order-last">
       <template v-if="isLoggedIn">

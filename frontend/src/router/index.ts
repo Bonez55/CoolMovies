@@ -21,9 +21,12 @@ import RolesView from '../views/RolesView.vue'
 import DescriptionEditView from '../views/DescriptionEditView.vue'
 import ActorsView from '../views/ActorsView.vue'
 import CommentModerationView from '../views/CommentModerationView.vue'
-import CommentApprovalView from '../views/CommentApprovalView.vue'
-import CommentHidingView from '../views/CommentHidingView.vue'
-import ReportsView from '../views/ReportsView.vue'
+import PopularityReportView from '../views/PopularityReportView.vue'
+import ActorEditFormView from '../views/ActorEditFormView.vue'
+import ModerationView from '../views/ModerationView.vue'
+import CommentApprovalFormView from '../views/CommentApprovalFormView.vue'
+import InappropriateCommentsView from '../views/InappropriateCommentsView.vue'
+import CommentHidingFormView from '../views/CommentHidingFormView.vue'
 import ProfileView from '../views/ProfileView.vue'
 import RecommendMovieView from '../views/RecommendMovieView.vue'
 import { findMovie, loadMovies } from '../data/movies'
@@ -67,7 +70,7 @@ export default createRouter({
     { path: '/mano-vertinimai/:id/vertinimas/pasalinti', name: 'remove-rating', component: RemoveReviewView, props: true, beforeEnter: [loggedIn, movieExists] },
     { path: '/mano-vertinimai/:id/komentaras/:commentId/pasalinti', name: 'remove-comment', component: RemoveReviewView, props: true, beforeEnter: [loggedIn, movieExists] },
 
-    // Administravimas
+    // Administravimas 
     { path: '/administravimas', name: 'admin', component: AdminDashboardView },
     { path: '/administravimas/filmai/naujas', name: 'admin-movie-create', component: MovieCreateView },
     { path: '/administravimas/filmai/redaguoti', name: 'admin-movie-edit', component: MovieEditView },
@@ -76,11 +79,17 @@ export default createRouter({
     { path: '/administravimas/vaidmenys', name: 'admin-roles', component: RolesView },
     { path: '/administravimas/aprasymai', name: 'admin-descriptions', component: DescriptionEditView },
     { path: '/administravimas/aktoriai', name: 'admin-actors', component: ActorsView },
-    { path: '/administravimas/ataskaitos', name: 'admin-reports', component: ReportsView },
+    { path: '/administravimas/aktoriai/:id/koreguoti', name: 'admin-actor-edit', component: ActorEditFormView, props: true },
+    { path: '/administravimas/ataskaitos', name: 'admin-reports', component: PopularityReportView },
 
     // Moderavimas
-    { path: '/moderavimas', name: 'moderation', component: CommentModerationView },
-    { path: '/moderavimas/tvirtinimas', name: 'moderation-approval', component: CommentApprovalView },
-    { path: '/moderavimas/slepimas', name: 'moderation-hiding', component: CommentHidingView },
+    { path: '/moderavimas', name: 'moderation', component: ModerationView },
+    { path: '/moderavimas/komentarai', name: 'moderation-comments', component: CommentModerationView },
+    { path: '/moderavimas/komentarai/:id/tvirtinimas', name: 'moderation-approval', component: CommentApprovalFormView, props: true },
+    { path: '/moderavimas/netinkami', name: 'moderation-flagged', component: InappropriateCommentsView },
+    { path: '/moderavimas/netinkami/:id/slepimas', name: 'moderation-hiding', component: CommentHidingFormView, props: true },
+    // Senieji adresai
+    { path: '/moderavimas/tvirtinimas', redirect: '/moderavimas/komentarai' },
+    { path: '/moderavimas/slepimas', redirect: '/moderavimas/netinkami' },
   ],
 })

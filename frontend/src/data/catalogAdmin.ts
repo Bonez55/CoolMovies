@@ -1,5 +1,7 @@
 import { api } from './auth'
-import type { MovieDTO } from './movies'
+import { findMovie, type MovieDTO } from './movies'
+import { MOCK } from './mockMode'
+import { MOCK_GENRES } from './adminMock'
 
 export interface GenreOption {
   id: number
@@ -15,7 +17,8 @@ export interface MovieInput {
   genreIds: number[]
 }
 
-export const loadCatalogGenres = () => api<GenreOption[]>('GET', '/api/admin/genres')
+export const loadCatalogGenres = async () =>
+  MOCK ? MOCK_GENRES.map((g) => ({ ...g })) : api<GenreOption[]>('GET', '/api/admin/genres')
 export const createCatalogGenre = (name: string) =>
   api<GenreOption>('POST', '/api/admin/genres', { name })
 export const updateCatalogGenre = (id: number, name: string) =>
@@ -24,7 +27,20 @@ export const deleteCatalogGenre = (id: number) =>
   api('DELETE', `/api/admin/genres/${id}`)
 export const createCatalogMovie = (movie: MovieInput) =>
   api<MovieDTO>('POST', '/api/admin/movies', movie)
-export const updateCatalogMovie = (id: number, movie: MovieInput) =>
-  api<MovieDTO>('PUT', `/api/admin/movies/${id}`, movie)
+export const updateCatalogMovie = async (id: number, movie: MovieInput): Promise<MovieDTO> => {
+  if (!MOCK) return api<MovieDTO>('PUT', `/api/admin/movies/${id}`, movie)
+  const current = findMovie(id)
+  return {
+    id,
+    title: movie.title,
+    description: movie.description || null,
+    releaseYear: movie.releaseYear,
+    averageRating: current?.rating ?? null,
+    genres: MOCK_GENRES.filter((g) => movie.genreIds.includes(g.id)).map((g) => g.name),
+    genreIds: [...movie.genreIds],
+    actors: current?.actors ?? [],
+    posterUrl: movie.posterUrl || null,
+  }
+}
 export const deleteCatalogMovie = (id: number) =>
   api('DELETE', `/api/admin/movies/${id}`)

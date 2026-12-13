@@ -38,7 +38,6 @@ const save = () => console.log('Paslėpti (demo):', rows.value.filter((r) => r.h
 
   <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3 text-muted [&_h2]:text-ink">
     <h2 class="text-xl font-bold">Pažymėti komentarai</h2>
-    <span>Demonstraciniai įrašai</span>
   </div>
 
   <div class="mb-5 grid gap-4 md:grid-cols-[2fr_1fr_1fr]">

@@ -64,14 +64,15 @@ export async function authRequest(path: string, init: RequestInit = {}) {
  * Calls the backend API, sending the login token when there is one.
  * The backend answers errors with a plain text message meant for the user.
  */
-export async function api<T = unknown>(method: string, path: string, body?: unknown): Promise<T> {
+export async function api<T = unknown>(method: string, path: string, body?: unknown, rawText = false): Promise<T> {
   const headers: Record<string, string> = {}
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  // rawText: the body is a plain string that the server reads as-is (e.g. @RequestBody String)
+  if (body !== undefined) headers['Content-Type'] = rawText ? 'text/plain;charset=UTF-8' : 'application/json'
   if (session.value) headers.Authorization = `Bearer ${session.value.token}`
 
   let response: Response
   try {
-    response = await fetch(path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) })
+    response = await fetch(path, { method, headers, body: body === undefined ? undefined : rawText ? String(body) : JSON.stringify(body) })
   } catch {
     throw new Error(unreachable)
   }

@@ -1,5 +1,7 @@
 import { reactive } from 'vue'
 import { api } from './auth'
+import { MOCK } from './mockMode'
+import { MOCK_GENRES, MOCK_MOVIES } from './adminMock'
 
 export interface Movie {
   id: number
@@ -67,6 +69,10 @@ export function loadMovies(): Promise<void> {
     .catch((e) => {
       loading = null   // try again next time
       console.error('Nepavyko įkelti filmų:', e)
+      if (MOCK && !movies.length) {   // demo content for the admin windows when no backend is running
+        movies.splice(0, 0, ...MOCK_MOVIES.map(toMovie))
+        genres.splice(0, genres.length, ...MOCK_GENRES.map((g) => g.name))
+      }
     })
   return loading
 }
