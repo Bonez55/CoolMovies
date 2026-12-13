@@ -1,5 +1,9 @@
 package xxx.coolmovies.backend.service;
 
+import xxx.coolmovies.backend.entity.AccountStatus;
+import xxx.coolmovies.backend.repository.RoleRepository;
+import java.time.LocalDate;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import xxx.coolmovies.backend.dto.AuthResponse;
 import xxx.coolmovies.backend.dto.LoginRequest;
@@ -15,12 +19,16 @@ import java.util.Optional;
 public class AuthService {
 
     private final UserRepository userRepository;
-    private final JwtUtil jwtUtil; // <-- Perkelta į klasės viršų
+    private final JwtUtil jwtUtil;
+    private final RoleRepository roleRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    // Atnaujintas konstruktorius, priimantis abi priklausomybes
-    public AuthService(UserRepository userRepository, JwtUtil jwtUtil) {
+    public AuthService(UserRepository userRepository, JwtUtil jwtUtil,
+                       RoleRepository roleRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.jwtUtil = jwtUtil;
+        this.roleRepository = roleRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public AuthResponse register(RegisterRequest request) {
@@ -30,10 +38,12 @@ public class AuthService {
 
         User newUser = User.builder()
                 .email(request.getEmail())
-                .password(request.getPassword()) // Vėliau pakeisime į BCrypt!
-                .firstName(request.getFirstName())
-                .lastName(request.getLastName())
-                .role(Role.USER)
+                .passwordHash(passwordEncoder.encode(request.getPassword()))
+                .username(request.getUsername())
+                .registeredAt(LocalDate.now())
+                .status(AccountStatus.AKTYVI)
+                .role(roleRepository.findByName(Role.USER)
+                        .orElseThrow(() -> new IllegalStateException("Vaidmuo nerastas: " + Role.USER)))
                 .build();
 
         userRepository.save(newUser);
@@ -45,14 +55,14 @@ public class AuthService {
     public AuthResponse login(LoginRequest request) {
         Optional<User> userOptional = userRepository.findByEmail(request.getEmail());
 
-        if (userOptional.isEmpty() || !userOptional.get().getPassword().equals(request.getPassword())) {
+        if (userOptional.isEmpty() || !passwordEncoder.matches(request.getPassword(), userOptional.get().getPasswordHash())) {
             throw new RuntimeException("Neteisingi prisijungimo duomenys");
         }
 
         User user = userOptional.get();
 
         // Sugeneruojame JWT tokeną
-        String token = jwtUtil.generateToken(user.getEmail(), user.getRole().name());
+        String token = jwtUtil.generateToken(user.getEmail(), user.getRole().getName());
 
         // Grąžiname atsakymą su tokenu (naudojame 3 argumentų konstruktorių iš Lombok @AllArgsConstructor)
         return new AuthResponse("Prisijungimas sėkmingas", user.getEmail(), token);

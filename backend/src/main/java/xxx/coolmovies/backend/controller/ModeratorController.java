@@ -41,8 +41,9 @@ public class ModeratorController {
 
     // Aktorių priskyrimas filmui
     @PostMapping("/movies/{movieId}/actors/{actorId}")
-    public ResponseEntity<Movie> addActor(@PathVariable Long movieId, @PathVariable Long actorId) {
-        return ResponseEntity.ok(moderatorService.addActorToMovie(movieId, actorId));
+    public ResponseEntity<Movie> addActor(@PathVariable Long movieId, @PathVariable Long actorId,
+                                          @RequestParam(defaultValue = "Nenurodyta") String characterName) {
+        return ResponseEntity.ok(moderatorService.addActorToMovie(movieId, actorId, characterName));
     }
 
     // Populiarumo ataskaita

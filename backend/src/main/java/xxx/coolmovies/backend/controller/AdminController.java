@@ -6,7 +6,6 @@ import xxx.coolmovies.backend.dto.GenreRequestDTO;
 import xxx.coolmovies.backend.dto.MovieRequestDTO;
 import xxx.coolmovies.backend.entity.Genre;
 import xxx.coolmovies.backend.entity.Movie;
-import xxx.coolmovies.backend.entity.Role;
 import xxx.coolmovies.backend.service.AdminService;
 
 import java.util.List;
@@ -66,7 +65,7 @@ public class AdminController {
     // --- NAUDOTOJŲ VALDYMAS ---
 
     @PutMapping("/users/{userId}/role")
-    public ResponseEntity<String> changeUserRole(@PathVariable Long userId, @RequestParam Role newRole) {
+    public ResponseEntity<String> changeUserRole(@PathVariable Long userId, @RequestParam String newRole) {
         return ResponseEntity.ok(adminService.changeUserRole(userId, newRole));
     }
 }

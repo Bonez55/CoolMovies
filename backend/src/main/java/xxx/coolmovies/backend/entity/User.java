@@ -1,45 +1,56 @@
 package xxx.coolmovies.backend.entity;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import java.time.LocalDate;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
-import java.util.List;
-
-@Data
+@Getter
+@Setter
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "users") // "user" yra rezervuotas žodis SQL
+@Table(name = "Naudotojas")
 public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_Naudotojas")
     private Long id;
 
-    @Column(unique = true, nullable = false)
+    @Column(name = "slapyvardis", nullable = false)
+    private String username;
+
+    @Column(name = "elPastas", nullable = false)
     private String email;
 
-    @Column(nullable = false)
-    private String password;
+    @JsonIgnore
+    @Column(name = "slaptazodzioHash", nullable = false)
+    private String passwordHash;
 
-    private String firstName;
-    private String lastName;
+    @Column(name = "nuotraukosUrl")
     private String profilePictureUrl;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "telefonas")
+    private String phone;
+
+    @Column(name = "registracijosData", nullable = false)
+    private LocalDate registeredAt;
+
+    @Column(name = "slaptazodzioKeitimoData")
+    private LocalDate passwordChangedAt;
+
+    @Convert(converter = AccountStatus.Converter.class)
+    @Column(name = "fk_busena", nullable = false)
+    private AccountStatus status;
+
+    @ManyToOne
+    @JoinColumn(name = "fk_Vaidmuoid_Vaidmuo", nullable = false)
     private Role role;
 
-    // Ryšys su mėgstamais filmais (Many-to-Many)
-    @ManyToMany
-    @JoinTable(
-            name = "user_favorite_movies",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "movie_id")
-    )
-    private List<Movie> favoriteMovies;
 }

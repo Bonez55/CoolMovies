@@ -18,15 +18,28 @@ public class AdminService {
     private final CommentRepository commentRepository;
     private final RatingRepository ratingRepository;
     private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
+    private final FavoriteMovieRepository favoriteMovieRepository;
+    private final MovieActorRepository movieActorRepository;
+    private final RecommendationRepository recommendationRepository;
+    private final FriendRecommendationRepository friendRecommendationRepository;
 
     public AdminService(MovieRepository movieRepository, GenreRepository genreRepository,
                         CommentRepository commentRepository, RatingRepository ratingRepository,
-                        UserRepository userRepository) {
+                        UserRepository userRepository, RoleRepository roleRepository,
+                        FavoriteMovieRepository favoriteMovieRepository, MovieActorRepository movieActorRepository,
+                        RecommendationRepository recommendationRepository,
+                        FriendRecommendationRepository friendRecommendationRepository) {
         this.movieRepository = movieRepository;
         this.genreRepository = genreRepository;
         this.commentRepository = commentRepository;
         this.ratingRepository = ratingRepository;
         this.userRepository = userRepository;
+        this.roleRepository = roleRepository;
+        this.favoriteMovieRepository = favoriteMovieRepository;
+        this.movieActorRepository = movieActorRepository;
+        this.recommendationRepository = recommendationRepository;
+        this.friendRecommendationRepository = friendRecommendationRepository;
     }
 
     // --- FILMŲ VALDYMAS ---
@@ -35,7 +48,7 @@ public class AdminService {
         Movie movie = new Movie();
         movie.setTitle(dto.getTitle());
         movie.setDescription(dto.getDescription());
-        movie.setReleaseDate(dto.getReleaseDate());
+        movie.setReleaseYear(dto.getReleaseYear());
         movie.setPosterUrl(dto.getPosterUrl());
 
         if (dto.getGenreIds() != null) {
@@ -51,7 +64,7 @@ public class AdminService {
 
         movie.setTitle(dto.getTitle());
         movie.setDescription(dto.getDescription());
-        movie.setReleaseDate(dto.getReleaseDate());
+        movie.setReleaseYear(dto.getReleaseYear());
         movie.setPosterUrl(dto.getPosterUrl());
 
         if (dto.getGenreIds() != null) {
@@ -72,13 +85,10 @@ public class AdminService {
         ratingRepository.deleteByMovieId(movieId);
 
         // 6. Pašalinti filmą iš mėgstamų sąrašų
-        List<User> users = userRepository.findAll();
-        for (User user : users) {
-            if (user.getFavoriteMovies() != null && user.getFavoriteMovies().contains(movie)) {
-                user.getFavoriteMovies().remove(movie);
-                userRepository.save(user);
-            }
-        }
+        favoriteMovieRepository.deleteByMovieId(movieId);
+        movieActorRepository.deleteByMovieId(movieId);
+        recommendationRepository.deleteByMovieId(movieId);
+        friendRecommendationRepository.deleteByMovieId(movieId);
 
         // 7. Pašalinti filmo įrašą iš duomenų bazės
         movieRepository.delete(movie);
@@ -126,13 +136,16 @@ public class AdminService {
     // --- NAUDOTOJŲ VAIDMENŲ VALDYMAS ---
 
     // PA: Vaidmens keitimo patikra ir el. pranešimas (Atitinka 6 pav.)
-    public String changeUserRole(Long userId, Role newRole) {
+    public String changeUserRole(Long userId, String newRole) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("Vartotojas nerastas"));
 
+        Role role = roleRepository.findByName(newRole)
+                .orElseThrow(() -> new RuntimeException("Vaidmuo nerastas"));
+
         // 3. Tikrinti vaidmens keitimo taisykles
-        if (user.getRole() == Role.ADMIN && newRole != Role.ADMIN) {
-            long adminCount = userRepository.countByRole(Role.ADMIN);
+        if (Role.ADMIN.equals(user.getRole().getName()) && !Role.ADMIN.equals(newRole)) {
+            long adminCount = userRepository.countByRoleName(Role.ADMIN);
             if (adminCount <= 1) {
                 // 4. Klaidos pranešimas
                 throw new RuntimeException("Negalima pakeisti vaidmens. Tai paskutinis administratorius sistemoje.");
@@ -140,16 +153,16 @@ public class AdminService {
         }
 
         // 5. Atnaujinti vartotojo duomenis
-        user.setRole(newRole);
+        user.setRole(role);
         userRepository.save(user);
 
         // 8. Siųsti el. laišką (Simuliuojame konsolėje)
         System.out.println("=== EL. PAŠTO SIMULIACIJA ===");
         System.out.println("Kam: " + user.getEmail());
         System.out.println("Tema: Jūsų vaidmuo sistemoje buvo pakeistas");
-        System.out.println("Žinutė: Jūsų naujas vaidmuo yra " + newRole.name());
+        System.out.println("Žinutė: Jūsų naujas vaidmuo yra " + newRole);
         System.out.println("============================");
 
-        return "Vaidmuo sėkmingai pakeistas į " + newRole.name();
+        return "Vaidmuo sėkmingai pakeistas į " + newRole;
     }
 }

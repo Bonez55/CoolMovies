@@ -1,5 +1,7 @@
 package xxx.coolmovies.backend.service;
 
+import xxx.coolmovies.backend.entity.FavoriteMovie;
+import xxx.coolmovies.backend.repository.FavoriteMovieRepository;
 import org.springframework.stereotype.Service;
 import xxx.coolmovies.backend.dto.UserProfileDTO;
 import xxx.coolmovies.backend.entity.Movie;
@@ -14,10 +16,13 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final MovieRepository movieRepository;
+    private final FavoriteMovieRepository favoriteMovieRepository;
 
-    public UserService(UserRepository userRepository, MovieRepository movieRepository) {
+    public UserService(UserRepository userRepository, MovieRepository movieRepository,
+                       FavoriteMovieRepository favoriteMovieRepository) {
         this.userRepository = userRepository;
         this.movieRepository = movieRepository;
+        this.favoriteMovieRepository = favoriteMovieRepository;
     }
 
     // PA: Peržiūrėti profilį
@@ -28,8 +33,8 @@ public class UserService {
         UserProfileDTO dto = new UserProfileDTO();
         dto.setId(user.getId());
         dto.setEmail(user.getEmail());
-        dto.setFirstName(user.getFirstName());
-        dto.setLastName(user.getLastName());
+        dto.setUsername(user.getUsername());
+        dto.setPhone(user.getPhone());
         dto.setProfilePictureUrl(user.getProfilePictureUrl());
         return dto;
     }
@@ -39,8 +44,8 @@ public class UserService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("Vartotojas nerastas"));
 
-        user.setFirstName(dto.getFirstName());
-        user.setLastName(dto.getLastName());
+        user.setUsername(dto.getUsername());
+        user.setPhone(dto.getPhone());
         user.setProfilePictureUrl(dto.getProfilePictureUrl());
 
         userRepository.save(user);
@@ -55,27 +60,23 @@ public class UserService {
                 .orElseThrow(() -> new RuntimeException("Filmas nerastas"));
 
         // Tikriname, ar filmas jau nepridėtas (kad nebūtų dublikatų)
-        if (!user.getFavoriteMovies().contains(movie)) {
-            user.getFavoriteMovies().add(movie);
-            userRepository.save(user);
+        if (!favoriteMovieRepository.existsByUserIdAndMovieId(userId, movieId)) {
+            FavoriteMovie favorite = new FavoriteMovie();
+            favorite.setUser(user);
+            favorite.setMovie(movie);
+            favoriteMovieRepository.save(favorite);
         }
     }
 
     // PA: Ištrinti filmą iš mėgstamų
     public void removeFavoriteMovie(Long userId, Long movieId) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("Vartotojas nerastas"));
-        Movie movie = movieRepository.findById(movieId)
-                .orElseThrow(() -> new RuntimeException("Filmas nerastas"));
-
-        user.getFavoriteMovies().remove(movie);
-        userRepository.save(user);
+        favoriteMovieRepository.deleteByUserIdAndMovieId(userId, movieId);
     }
 
     // PA: Gauti mėgstamų filmų sąrašą
     public List<Movie> getFavoriteMovies(Long userId) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("Vartotojas nerastas"));
-        return user.getFavoriteMovies();
+        return favoriteMovieRepository.findByUserId(userId).stream()
+                .map(FavoriteMovie::getMovie)
+                .toList();
     }
 }

@@ -1,43 +1,56 @@
 package xxx.coolmovies.backend.entity;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.Set;
 
-@Data
+@Getter
+@Setter
 @Entity
-@Table(name = "movies")
+@Table(name = "Filmas")
 public class Movie {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_Filmas")
     private Long id;
 
-    @Column(nullable = false)
+    @Column(name = "pavadinimas", nullable = false)
     private String title;
 
-    @Column(length = 1000) // Ilgesnis aprašymas
+    @Column(name = "isleidimoMetai", nullable = false)
+    private Integer releaseYear;
+
+    @Column(name = "aprasymas")
     private String description;
 
-    private LocalDate releaseDate;
+    @Column(name = "plakatoUrl")
+    private String posterUrl;
 
-    private String posterUrl; // Plakato nuoroda
+    @Column(name = "vidutinisReitingas")
+    private Double averageRating;
 
-    // Ryšys su žanrais (Vienas filmas gali turėti daug žanrų)
+    @Column(name = "perziuruSkaicius")
+    private Integer viewCount = 0;
+
+    @Column(name = "archyvuotas", nullable = false)
+    private boolean archived;
+
+    @Column(name = "sukurimoData", nullable = false)
+    private LocalDate createdAt = LocalDate.now();
+
     @ManyToMany
     @JoinTable(
-            name = "movie_genres",
-            joinColumns = @JoinColumn(name = "movie_id"),
-            inverseJoinColumns = @JoinColumn(name = "genre_id")
+            name = "FilmoZanras",
+            joinColumns = @JoinColumn(name = "fk_Filmasid_Filmas"),
+            inverseJoinColumns = @JoinColumn(name = "fk_Zanrasid_Zanras")
     )
-    private Set<Genre> genres;
+    private Set<Genre> genres = new HashSet<>();
 
-    // Movie.java fragmentas
-    @ManyToMany
-    @JoinTable(
-            name = "movie_actors",
-            joinColumns = @JoinColumn(name = "movie_id"),
-            inverseJoinColumns = @JoinColumn(name = "actor_id")
-    )
-    private Set<Actor> actors;
+    @OneToMany(mappedBy = "movie")
+    private Set<MovieActor> actors = new HashSet<>();
+
 }
