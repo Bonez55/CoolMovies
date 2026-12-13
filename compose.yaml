@@ -19,10 +19,18 @@ services:
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:26257/defaultdb?sslmode=disable
       SPRING_DATASOURCE_USERNAME: root
+      SPRING_MAIL_HOST: mailpit
     depends_on:
       db:
         condition: service_healthy
+      mailpit:
+        condition: service_started
 
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "8025:8025"
+      - "1025:1025"
   frontend:
     build: ./frontend
     ports:

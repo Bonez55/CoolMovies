@@ -1,33 +1,42 @@
 <script setup lang="ts">
-import { reactive } from 'vue'
+import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { isLoggedIn } from '../data/auth'
+import { login } from '../data/auth'
 import AuthLayout from '../components/AuthLayout.vue'
 import FormField from '../components/FormField.vue'
 
 const form = reactive({ email: '', password: '' })
 const router = useRouter()
+const error = ref('')
+const busy = ref(false)
 
-function submit() {
-  // TODO: check `form` against the Spring Boot login endpoint. Demo: accepts any input.
-  isLoggedIn.value = true
-  router.push('/')
+async function submit() {
+  error.value = ''
+  busy.value = true
+  try {
+    await login(form.email, form.password)
+    router.push('/')
+  } catch (e) {
+    error.value = (e as Error).message
+  } finally {
+    busy.value = false
+  }
 }
 </script>
 
 <template>
   <AuthLayout title="Prisijungimo langas" heading="Sveiki sugrįžę">
-    <form @submit.prevent="submit">
+    <form novalidate @submit.prevent="submit">
       <FormField v-model="form.email" label="El. paštas" type="email" autocomplete="email" placeholder="vardas@pavyzdys.lt" />
       <FormField v-model="form.password" label="Slaptažodis" type="password" autocomplete="current-password" placeholder="Įveskite slaptažodį" />
       <div class="form-actions">
-        <button type="submit" class="btn btn-primary">Prisijungti</button>
+        <button type="submit" class="btn btn-primary" :disabled="busy">Prisijungti</button>
         <RouterLink to="/registracija" class="btn">Sukurti paskyrą</RouterLink>
       </div>
+      <p v-if="error" class="mt-4 font-semibold text-red-700" role="alert">{{ error }}</p>
     </form>
     <template #below>
       <RouterLink to="/" class="btn mt-5">Atgal į pradžią</RouterLink>
     </template>
   </AuthLayout>
 </template>
-

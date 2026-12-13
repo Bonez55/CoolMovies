@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { isLoggedIn } from '../data/auth'
+import { isLoggedIn, logout } from '../data/auth'
 
 const router = useRouter()
 const links = computed(() => [
@@ -12,8 +12,8 @@ const links = computed(() => [
     : []),
 ])
 
-function logout() {
-  isLoggedIn.value = false
+function signOut() {
+  logout()
   router.push('/')
 }
 </script>
@@ -24,7 +24,7 @@ function logout() {
     <div class="ml-auto flex gap-3 xl:order-last">
       <template v-if="isLoggedIn">
         <RouterLink to="/profilis" class="btn">Profilis</RouterLink>
-        <button type="button" class="btn" @click="logout">Atsijungti</button>
+        <button type="button" class="btn" @click="signOut">Atsijungti</button>
       </template>
       <template v-else>
         <RouterLink to="/prisijungimas" class="btn">Prisijungti</RouterLink>
