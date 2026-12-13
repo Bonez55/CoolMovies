@@ -32,6 +32,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // Leidžiame registraciją ir prisijungimą be tokeno
                         .requestMatchers("/api/auth/**").permitAll()
+                        // Nuotraukos rodomos per <img>; /error leidžiama, kad klaida neatrodytų kaip 403
+                        .requestMatchers("/api/photos/**", "/error").permitAll()
                         // Visos kitos užklausos turi turėti galiojantį JWT
                         .anyRequest().authenticated()
                 )

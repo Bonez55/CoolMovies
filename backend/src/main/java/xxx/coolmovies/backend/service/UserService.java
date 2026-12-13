@@ -3,7 +3,6 @@ package xxx.coolmovies.backend.service;
 import xxx.coolmovies.backend.entity.FavoriteMovie;
 import xxx.coolmovies.backend.repository.FavoriteMovieRepository;
 import org.springframework.stereotype.Service;
-import xxx.coolmovies.backend.dto.UserProfileDTO;
 import xxx.coolmovies.backend.entity.Movie;
 import xxx.coolmovies.backend.entity.User;
 import xxx.coolmovies.backend.repository.MovieRepository;
@@ -23,33 +22,6 @@ public class UserService {
         this.userRepository = userRepository;
         this.movieRepository = movieRepository;
         this.favoriteMovieRepository = favoriteMovieRepository;
-    }
-
-    // PA: Peržiūrėti profilį
-    public UserProfileDTO getUserProfile(Long userId) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("Vartotojas nerastas"));
-
-        UserProfileDTO dto = new UserProfileDTO();
-        dto.setId(user.getId());
-        dto.setEmail(user.getEmail());
-        dto.setUsername(user.getUsername());
-        dto.setPhone(user.getPhone());
-        dto.setProfilePictureUrl(user.getProfilePictureUrl());
-        return dto;
-    }
-
-    // PA: Redaguoti profilį
-    public UserProfileDTO updateUserProfile(Long userId, UserProfileDTO dto) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> new RuntimeException("Vartotojas nerastas"));
-
-        user.setUsername(dto.getUsername());
-        user.setPhone(dto.getPhone());
-        user.setProfilePictureUrl(dto.getProfilePictureUrl());
-
-        userRepository.save(user);
-        return getUserProfile(userId); // Grąžiname atnaujintus duomenis
     }
 
     // PA: Pridėti filmą į mėgstamus
