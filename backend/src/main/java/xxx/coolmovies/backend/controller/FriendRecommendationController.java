@@ -66,7 +66,7 @@ public class FriendRecommendationController {
         // alt: duomenys teisingi - laiškas perduodamas el. pašto serveriui
         try {
             emailGateway.sendFriendRecommendation(friendEmail, user.getUsername(),
-                    movie.getTitle(), movie.getReleaseYear(), message);
+                    movie.getId(), movie.getTitle(), movie.getReleaseYear(), message);
         } catch (MailException e) {
             log.warn("Nepavyko išsiųsti rekomendacijos", e);
             return error(HttpStatus.SERVICE_UNAVAILABLE, "Laiško išsiųsti nepavyko. Bandykite vėliau.");
