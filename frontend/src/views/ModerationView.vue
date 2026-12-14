@@ -35,14 +35,9 @@ onMounted(async () => {
       <RouterLink to="/moderavimas/aprasymai" class="btn btn-primary mt-auto self-end sm:min-w-40">Atidaryti</RouterLink>
     </article>
     <article class="card flex flex-col p-6 hover:border-ink">
-      <h3 class="text-xl font-bold">Nepatvirtinti komentarai</h3>
-      <p class="mb-6 mt-2 text-muted">Naujų komentarų peržiūra, tvirtinimas arba atmetimas.<span v-if="pending !== null"> Laukia: {{ pending }}.</span></p>
+      <h3 class="text-xl font-bold">Komentarų moderavimas</h3>
+      <p class="mb-6 mt-2 text-muted">Nepatvirtintų komentarų tvirtinimas ir netinkamų komentarų slėpimas.<span v-if="pending !== null"> Laukia: {{ pending }}.</span><span v-if="flagged !== null"> Nepaslėpta: {{ flagged }}.</span></p>
       <RouterLink to="/moderavimas/komentarai" class="btn btn-primary mt-auto self-end sm:min-w-40">Atidaryti</RouterLink>
-    </article>
-    <article class="card flex flex-col p-6 hover:border-ink">
-      <h3 class="text-xl font-bold">Netinkami komentarai</h3>
-      <p class="mb-6 mt-2 text-muted">Pažymėtų komentarų sąrašas ir jų slėpimas.<span v-if="flagged !== null"> Nepaslėpta: {{ flagged }}.</span></p>
-      <RouterLink to="/moderavimas/netinkami" class="btn btn-primary mt-auto self-end sm:min-w-40">Atidaryti</RouterLink>
     </article>
   </div>
 </template>

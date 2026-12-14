@@ -30,7 +30,7 @@ async function submit() {
   try {
     if (hidden.value) await unhideComment(comment.value.id)
     else await hideComment(comment.value.id)
-    await router.push('/moderavimas/netinkami')
+    await router.push('/moderavimas/komentarai')
   } catch (e) {
     error.value = (e as Error).message
   } finally {

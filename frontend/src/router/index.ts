@@ -25,7 +25,6 @@ import PopularityReportView from '../views/PopularityReportView.vue'
 import ActorEditFormView from '../views/ActorEditFormView.vue'
 import ModerationView from '../views/ModerationView.vue'
 import CommentApprovalFormView from '../views/CommentApprovalFormView.vue'
-import InappropriateCommentsView from '../views/InappropriateCommentsView.vue'
 import CommentHidingFormView from '../views/CommentHidingFormView.vue'
 import ProfileView from '../views/ProfileView.vue'
 import RecommendMovieView from '../views/RecommendMovieView.vue'
@@ -86,14 +85,15 @@ export default createRouter({
     { path: '/moderavimas/aprasymai', name: 'moderation-descriptions', component: DescriptionEditView },
     { path: '/moderavimas/komentarai', name: 'moderation-comments', component: CommentModerationView },
     { path: '/moderavimas/komentarai/:id/tvirtinimas', name: 'moderation-approval', component: CommentApprovalFormView, props: true },
-    { path: '/moderavimas/netinkami', name: 'moderation-flagged', component: InappropriateCommentsView },
-    { path: '/moderavimas/netinkami/:id/slepimas', name: 'moderation-hiding', component: CommentHidingFormView, props: true },
+    { path: '/moderavimas/komentarai/:id/slepimas', name: 'moderation-hiding', component: CommentHidingFormView, props: true },
     // Senieji adresai
     { path: '/administravimas/ataskaitos', redirect: '/moderavimas/ataskaitos' },
     { path: '/administravimas/aktoriai', redirect: '/moderavimas/aktoriai' },
     { path: '/administravimas/aktoriai/:id/koreguoti', redirect: (to) => `/moderavimas/aktoriai/${to.params.id}/koreguoti` },
     { path: '/administravimas/aprasymai', redirect: '/moderavimas/aprasymai' },
     { path: '/moderavimas/tvirtinimas', redirect: '/moderavimas/komentarai' },
-    { path: '/moderavimas/slepimas', redirect: '/moderavimas/netinkami' },
+    { path: '/moderavimas/netinkami', redirect: '/moderavimas/komentarai' },
+    { path: '/moderavimas/netinkami/:id/slepimas', redirect: (to) => `/moderavimas/komentarai/${to.params.id}/slepimas` },
+    { path: '/moderavimas/slepimas', redirect: '/moderavimas/komentarai' },
   ],
 })
