@@ -7,10 +7,6 @@ const areas = [
   { no: '03', title: 'Archyvuoti filmą', text: 'Pašalinti filmą iš viešo katalogo.', to: '/administravimas/filmai/trinti' },
   { no: '04', title: 'Valdyti žanrus', text: 'Filmų žanrų sąrašas ir įvestis.', to: '/administravimas/zanrai' },
   { no: '05', title: 'Valdyti vaidmenis', text: 'Vartotojų ir jų vaidmenų lentelė.', to: '/administravimas/vaidmenys' },
-  { no: '06', title: 'Valdyti aktorius', text: 'Aktorių sąrašas, nauji įrašai ir jų koregavimas.', to: '/administravimas/aktoriai' },
-  { no: '07', title: 'Tvarkyti filmų aprašymus', text: 'Filmų aprašymų peržiūra ir redagavimas.', to: '/administravimas/aprasymai' },
-  { no: '08', title: 'Populiarumo ataskaita', text: 'Populiariausių filmų ataskaita PDF arba CSV formatu.', to: '/administravimas/ataskaitos' },
-  { no: '09', title: 'Moderavimas', text: 'Komentarų tvirtinimas ir netinkamų komentarų slėpimas.', to: '/moderavimas' },
 ]
 </script>
 

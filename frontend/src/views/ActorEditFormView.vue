@@ -34,7 +34,7 @@ async function save() {
   busy.value = true
   try {
     await updateActor(Number(props.id), { name: form.name.trim(), biography: form.biography.trim() })
-    await router.push('/administravimas/aktoriai')
+    await router.push('/moderavimas/aktoriai')
   } catch (e) {
     error.value = (e as Error).message
   } finally {

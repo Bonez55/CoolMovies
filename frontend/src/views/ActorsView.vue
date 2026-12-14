@@ -59,7 +59,7 @@ async function save() {
         <td class="text-muted">{{ a.biography || '—' }}</td>
         <td class="text-muted">{{ filmographyOf(a.name).join(', ') || '—' }}</td>
         <td class="text-center">
-          <RouterLink :to="`/administravimas/aktoriai/${a.id}/koreguoti`" class="btn">Koreguoti</RouterLink>
+          <RouterLink :to="`/moderavimas/aktoriai/${a.id}/koreguoti`" class="btn">Koreguoti</RouterLink>
         </td>
       </tr>
       <tr v-if="!actors.length"><td colspan="4" class="text-muted">Aktorių dar nėra.</td></tr>
